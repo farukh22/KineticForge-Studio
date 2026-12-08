@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/KineticForge-Studio/',
+    base: '/', // Root URL for Cloudflare Pages and custom domain
     plugins: [
       react(),
       tailwindcss(),
