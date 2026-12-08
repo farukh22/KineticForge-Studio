@@ -24,9 +24,13 @@ export function StudioImage({ src, alt, fallbackTitle, className = '' }: StudioI
     );
   }
 
+  const resolvedSrc = src.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+    : src;
+
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"
