@@ -1,0 +1,6 @@
+{
+  "name": "KineticForge Studio",
+  "description": "Official business and Android app studio website for KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION (Nadiad, Gujarat, India).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

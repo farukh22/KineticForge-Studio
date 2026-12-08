@@ -1,0 +1,256 @@
+export type AppCategory = 'utility' | 'game';
+
+export interface StudioAppItem {
+  id: string;
+  name: string;
+  shortCategory: string;
+  category: AppCategory;
+  platform: string;
+  processingMode: string;
+  summary: string;
+  imagePath: string;
+  imageAlt: string;
+  highlights: string[];
+  privacyNote: string;
+  featured?: boolean;
+}
+
+export interface LegalCredential {
+  id: string;
+  label: string;
+  value: string;
+  monospace?: boolean;
+  copyable?: boolean;
+  fullWidth?: boolean;
+}
+
+export interface PrivacyPolicySectionItem {
+  id: string;
+  number: string;
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export const STUDIO_INFO = {
+  brandName: 'KineticForge Studio',
+  legalEntity: 'GUJARAT CONSTRUCTION',
+  unitDescriptor: 'KineticForge Studio (Registered Unit 2 under Udyam)',
+  heroSubtitle: 'A Digital Software & Mobile Game Publishing Unit of Gujarat Construction',
+  heroTagline:
+    'Building reliable Android productivity utilities, field reporting tools, and engaging casual puzzle games for users worldwide.',
+  enterpriseOverview:
+    "KineticForge Studio is the dedicated software development and digital publishing division of GUJARAT CONSTRUCTION, an MSME-registered enterprise headquartered in Nadiad, Gujarat, India. Expanding from Gujarat Construction's operational foundation in real estate and infrastructure, KineticForge Studio builds lightweight, user-friendly Android applications and casual games.",
+  udyamNumber: 'UDYAM-GJ-12-0009848',
+  dunsNumber: '640439197',
+  address: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, District Kheda, Gujarat – 387001, India',
+  privacyAddress: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, Kheda, Gujarat – 387001, India',
+  supportEmail: '[REPLACE_WITH_YOUR_SUPPORT_EMAIL]',
+  supportPhone: '+91 9898195259',
+  heroImage: '/src/assets/images/hero_kineticforge_studio_1796556426070.jpg',
+  heroImageAlt:
+    'Modern dark-slate engineering desk at KineticForge Studio with a smartphone displaying topographic grid data and drafting instruments',
+} as const;
+
+export const LEGAL_CREDENTIALS: LegalCredential[] = [
+  {
+    id: 'legal-entity',
+    label: 'Legal Entity Name',
+    value: STUDIO_INFO.legalEntity,
+    copyable: true,
+  },
+  {
+    id: 'unit-name',
+    label: 'Studio / Unit Name',
+    value: STUDIO_INFO.unitDescriptor,
+  },
+  {
+    id: 'udyam-no',
+    label: 'MSME (Udyam) Registration No.',
+    value: STUDIO_INFO.udyamNumber,
+    monospace: true,
+    copyable: true,
+  },
+  {
+    id: 'duns-no',
+    label: 'D-U-N-S® Number',
+    value: STUDIO_INFO.dunsNumber,
+    monospace: true,
+    copyable: true,
+  },
+  {
+    id: 'registered-address',
+    label: 'Registered Address',
+    value: STUDIO_INFO.address,
+    copyable: true,
+    fullWidth: true,
+  },
+  {
+    id: 'support-email',
+    label: 'Support Email',
+    value: STUDIO_INFO.supportEmail,
+    monospace: true,
+    copyable: true,
+  },
+  {
+    id: 'support-phone',
+    label: 'Support Phone',
+    value: STUDIO_INFO.supportPhone,
+    monospace: true,
+    copyable: true,
+  },
+];
+
+export const STUDIO_APPS: StudioAppItem[] = [
+  {
+    id: 'geotag-pro',
+    name: 'GeoTag Pro: GPS Map Camera',
+    shortCategory: 'Field Reporting Utility',
+    category: 'utility',
+    platform: 'Android',
+    processingMode: 'On-Device Stamping & Export',
+    summary:
+      'Field-reporting and GPS photo-stamping utility with customizable industry templates and instant PDF export.',
+    imagePath: '/src/assets/images/app_geotag_pro_1796556426993.jpg',
+    imageAlt:
+      'GeoTag Pro field reporting smartphone over architectural blueprints and topographic contour coordinates',
+    highlights: [
+      'Automatic latitude, longitude, elevation, and timestamp overlays embedded directly onto site photographs.',
+      'Customizable templates tailored for construction inspections, civil engineering logs, real estate verification, and site audits.',
+      'One-tap multi-photo PDF field report generation performed locally on your Android device.',
+    ],
+    privacyNote:
+      'Photos, GPS coordinates, and exported PDF reports are processed and stored locally on the user device unless explicitly shared by the user.',
+    featured: true,
+  },
+  {
+    id: 'photo-puzzle',
+    name: 'Photo Puzzle',
+    shortCategory: 'Casual Puzzle Game',
+    category: 'game',
+    platform: 'Android',
+    processingMode: 'Offline Play Ready',
+    summary:
+      'Engaging 200-level picture and tile-merging jigsaw puzzle game with multiple difficulty modes.',
+    imagePath: '/src/assets/images/app_photo_puzzle_1796556427889.jpg',
+    imageAlt:
+      'Photo Puzzle precision interlocking slate, indigo, and brass mosaic puzzle tiles',
+    highlights: [
+      '200 handcrafted progression levels combining classic picture assembly with tactile tile-merging mechanics.',
+      'Multiple grid dimensions and difficulty modes suited for quick breaks or extended focus sessions.',
+      'Local progress saving so players can resume puzzles anytime without requiring an account.',
+    ],
+    privacyNote:
+      'Game progress and puzzle states are saved locally on the device. Ad-supported editions integrate Google AdMob and Google Play Services.',
+  },
+  {
+    id: 'pdf-tools',
+    name: 'PDF-Tools: All-in-One Utility',
+    shortCategory: 'Document Utility',
+    category: 'utility',
+    platform: 'Android',
+    processingMode: 'Offline-First Processing',
+    summary:
+      'Lightweight offline-first Android document toolkit for PDF merging, splitting, compression, and OCR.',
+    imagePath: '/src/assets/images/app_pdf_tools_1796556429707.jpg',
+    imageAlt:
+      'PDF-Tools architectural document folios and translucent layers with an optical amber scan beam',
+    highlights: [
+      'Merge multiple PDFs, extract specific page ranges, and reorder pages with zero cloud upload wait times.',
+      'Smart file compression designed to keep drawings, invoices, and reports shareable over mobile networks.',
+      'Built-in optical character recognition (OCR) to extract selectable text directly on-device.',
+    ],
+    privacyNote:
+      'Document operations—including merging, splitting, compression, and OCR—run locally on the user device so sensitive files stay under user control.',
+  },
+  {
+    id: 'novacalc-pro',
+    name: 'NovaCalc Pro',
+    shortCategory: 'Scientific Calculator',
+    category: 'utility',
+    platform: 'Android',
+    processingMode: 'Instant Local Engine',
+    summary:
+      'Precision scientific calculator designed for students, engineers, and everyday calculations.',
+    imagePath: '/src/assets/images/app_novacalc_pro_1796556429610.jpg',
+    imageAlt:
+      'NovaCalc Pro precision anodized dark-slate scientific calculator keypad with warm amber enter key and drafting compass',
+    highlights: [
+      'Full trigonometric, logarithmic, exponential, fraction, and engineering-notation functions.',
+      'Clear expression history tape with tabular alignment for verifying multi-step equations.',
+      'Distraction-free layout engineered for fast one-handed entry in classrooms, offices, and job sites.',
+    ],
+    privacyNote:
+      'Calculations and expression history remain strictly local on the device with no account sign-in required.',
+  },
+  {
+    id: 'tug-dice',
+    name: 'Tug Dice',
+    shortCategory: 'Casual Tabletop Game',
+    category: 'game',
+    platform: 'Android',
+    processingMode: 'Fast-Paced Sessions',
+    summary:
+      'Fast-paced casual multiplayer and tabletop dice game.',
+    imagePath: '/src/assets/images/app_tug_dice_1796556430859.jpg',
+    imageAlt:
+      'Tug Dice matte obsidian and electric indigo precision dice with warm amber pips on a dark slate tabletop board',
+    highlights: [
+      'Quick, intuitive tug-of-war dice rounds built for solo practice or pass-and-play sessions with friends.',
+      'Balanced risk-reward rolling mechanics with clean tabletop visual feedback and crisp score tracking.',
+      'Compact Android footprint optimized for smooth frame rates across entry-level and flagship devices.',
+    ],
+    privacyNote:
+      'Match states and local scores are maintained on-device. Free releases may utilize Google AdMob and Google Play Services for ads and stability diagnostics.',
+  },
+];
+
+export const PRIVACY_POLICY = {
+  title: 'Privacy Policy — KineticForge Studio (Gujarat Construction)',
+  effectiveDate: 'December 2026',
+  intro:
+    'This Privacy Policy describes how KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION, handles information across our Android applications, casual games, and official website.',
+  sections: [
+    {
+      id: 'data-collection',
+      number: '01.',
+      title: 'Data Collection & Local Processing',
+      paragraphs: [
+        'KineticForge Studio builds utility applications and casual mobile games with a local-first architecture. Whenever possible, our apps process user files, PDF documents, site photographs, calculation histories, and game states locally on your Android device rather than transmitting them to external servers.',
+        'We do not require user account registration, login walls, or personal profile creation to use our core utilities or puzzle games. Any files you generate—such as GPS-stamped site photographs or merged PDF reports—remain under your direct control on your device storage until you choose to share or delete them.',
+      ],
+    },
+    {
+      id: 'third-party-services',
+      number: '02.',
+      title: 'Third-Party Services & Ads',
+      paragraphs: [
+        'To keep our free Android utilities and casual games accessible worldwide, certain releases integrate trusted third-party SDKs provided by Google, specifically Google AdMob and Google Play Services.',
+        'These third-party services may automatically collect limited technical information necessary to serve relevant or non-personalized advertisements, verify app integrity, and diagnose software crashes. Depending on your device settings and regional consent preferences, this technical data may include:',
+      ],
+      bullets: [
+        'Device identifiers such as the Google Advertising ID (AAID), which you can reset or opt out of in your Android system settings.',
+        'App crash logs, performance diagnostics, and anonymized stability metrics used strictly to identify and resolve defects.',
+        'Approximate non-precise device metadata (such as Android OS version, screen size, and language) required by Google Play Services and Google AdMob to operate reliably.',
+      ],
+    },
+    {
+      id: 'childrens-privacy',
+      number: '03.',
+      title: "Children's Privacy",
+      paragraphs: [
+        'Our applications and mobile games are intended for a general audience unless explicitly marked otherwise on their respective Google Play Store listing. KineticForge Studio and GUJARAT CONSTRUCTION do not knowingly collect, solicit, or store personally identifiable information from children under the age of 13.',
+        'If you are a parent or legal guardian and believe that a child under 13 has provided personal information through any of our support channels or services, please contact us immediately using the details below so we can promptly review and remove the information.',
+      ],
+    },
+    {
+      id: 'contact-details',
+      number: '04.',
+      title: 'Contact Details & Policy Updates',
+      paragraphs: [
+        'We may update this Privacy Policy periodically to reflect new Android releases, regulatory requirements, or platform compliance updates. Any revisions will be posted directly on this page with an updated effective date.',
+        'For privacy inquiries, data questions, Google Play verification correspondence, or technical support, please contact our registered office:',
+      ],
+    },
+  ] as PrivacyPolicySectionItem[],
+};
