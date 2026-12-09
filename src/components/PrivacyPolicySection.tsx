@@ -44,10 +44,13 @@ function PolicyDocumentBody() {
                 </p>
                 <p className="text-slate-300">{STUDIO_INFO.privacyAddress}</p>
                 <p className="pt-1 text-slate-300">
-                  Support Email:{' '}
-                  <span className="font-mono text-indigo-300 break-all">
+                  Official Developer Contact Email:{' '}
+                  <a
+                    href={`mailto:${STUDIO_INFO.supportEmail}`}
+                    className="font-mono text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                  >
                     {STUDIO_INFO.supportEmail}
-                  </span>
+                  </a>
                 </p>
                 <p className="text-slate-300">
                   Support Phone:{' '}

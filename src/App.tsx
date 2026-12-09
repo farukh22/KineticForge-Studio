@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AboutLegalSection } from './components/AboutLegalSection';
 import { AppDetailModal } from './components/AppDetailModal';
 import { AppsShowcase } from './components/AppsShowcase';
+import { ContactSupportSection } from './components/ContactSupportSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
@@ -34,6 +35,7 @@ export default function App() {
         <AppsShowcase onSelectApp={setSelectedApp} />
         <AboutLegalSection />
         <PrivacyPolicySection />
+        <ContactSupportSection />
       </main>
 
       <Footer />

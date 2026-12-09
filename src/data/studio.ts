@@ -19,6 +19,7 @@ export interface LegalCredential {
   id: string;
   label: string;
   value: string;
+  href?: string;
   monospace?: boolean;
   copyable?: boolean;
   fullWidth?: boolean;
@@ -45,7 +46,7 @@ export const STUDIO_INFO = {
   dunsNumber: '640439197',
   address: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, District Kheda, Gujarat – 387001, India',
   privacyAddress: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, Kheda, Gujarat – 387001, India',
-  supportEmail: '[REPLACE_WITH_YOUR_SUPPORT_EMAIL]',
+  supportEmail: 'contact@kineticforgestudio.in',
   supportPhone: '+91 9898195259',
   heroImage: '/src/assets/images/hero_kineticforge_studio_1796556426070.jpg',
   heroImageAlt:
@@ -87,8 +88,9 @@ export const LEGAL_CREDENTIALS: LegalCredential[] = [
   },
   {
     id: 'support-email',
-    label: 'Support Email',
+    label: 'Official Business & Support Email',
     value: STUDIO_INFO.supportEmail,
+    href: `mailto:${STUDIO_INFO.supportEmail}`,
     monospace: true,
     copyable: true,
   },
