@@ -70,9 +70,13 @@ export function AppDetailModal({ app, onClose, onNavigateSection }: AppDetailMod
             <span>{app.processingMode}</span>
           </div>
 
-          <h3 id="app-detail-title" className="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-3">
+          <h3 id="app-detail-title" className="font-display text-2xl sm:text-3xl font-bold text-slate-50 mb-2">
             {app.name}
           </h3>
+
+          {app.packageId && (
+            <p className="text-xs font-mono text-slate-400 break-all mb-4">{app.packageId}</p>
+          )}
 
           <p className="text-base text-slate-300 leading-relaxed mb-6">{app.summary}</p>
 
@@ -99,22 +103,43 @@ export function AppDetailModal({ app, onClose, onNavigateSection }: AppDetailMod
             <div className="text-xs text-slate-400">
               Published by <span className="text-slate-200 font-medium">{STUDIO_INFO.brandName}</span> ({STUDIO_INFO.legalEntity})
             </div>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onNavigateSection('#privacy');
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] text-sm font-medium text-indigo-300 hover:text-indigo-200 border border-slate-700 hover:border-slate-600 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
-              >
-                <span>Privacy Policy</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {app.playStoreUrl && (
+                <a
+                  href={app.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                >
+                  <span>Google Play</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
+              {app.privacyPolicyUrl ? (
+                <a
+                  href={app.privacyPolicyUrl}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] text-sm font-medium text-indigo-300 hover:text-indigo-200 border border-slate-700 hover:border-slate-600 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                >
+                  <span>Privacy Policy</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onNavigateSection('#privacy');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] text-sm font-medium text-indigo-300 hover:text-indigo-200 border border-slate-700 hover:border-slate-600 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                >
+                  <span>Privacy Policy</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] text-sm font-medium text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
               >
                 Close
               </button>

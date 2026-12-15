@@ -37,12 +37,35 @@ function PolicyDocumentBody() {
               </ul>
             )}
 
+            {section.links && (
+              <div className="pt-2 space-y-1.5">
+                <p className="text-xs font-medium text-slate-400">Third-Party Policy References:</p>
+                <ul className="space-y-1.5 text-sm">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {section.id === 'contact-details' && (
               <address className="not-italic mt-5 p-5 sm:p-6 rounded-lg bg-[#0B1120] border border-slate-800 space-y-2 text-sm text-slate-200">
                 <p className="font-semibold text-slate-50">
                   {STUDIO_INFO.legalEntity} (Unit: {STUDIO_INFO.brandName})
                 </p>
                 <p className="text-slate-300">{STUDIO_INFO.privacyAddress}</p>
+                <p className="text-xs font-mono tabular-nums text-slate-400">
+                  UDYAM: {STUDIO_INFO.udyamNumber} · D-U-N-S®: {STUDIO_INFO.dunsNumber}
+                </p>
                 <p className="pt-1 text-slate-300">
                   Official Developer Contact Email:{' '}
                   <a
@@ -104,8 +127,20 @@ export function PrivacyPolicySection() {
                 {PRIVACY_POLICY.title}
               </h2>
               <p className="text-sm text-slate-400 leading-relaxed mb-6">
-                Applies to all Android utilities and casual mobile games published under KineticForge Studio by GUJARAT CONSTRUCTION.
+                Applies to Scientific Calculator 991 and all Android utilities and casual mobile games published under KineticForge Studio by GUJARAT CONSTRUCTION.
               </p>
+
+              <div className="mb-6 pt-4 border-t border-slate-800/80">
+                <p className="text-xs font-medium text-slate-400 mb-2">
+                  Standalone App Policy URL
+                </p>
+                <a
+                  href="/privacy-calculator-991.html"
+                  className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                >
+                  Scientific Calculator 991 Privacy Policy
+                </a>
+              </div>
 
               <nav aria-label="Privacy Policy Sections" className="hidden lg:block mb-7">
                 <ul className="space-y-2 border-t border-slate-800/80 pt-5">

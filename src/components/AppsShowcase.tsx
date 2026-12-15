@@ -24,9 +24,9 @@ export function AppsShowcase({ onSelectApp }: AppsShowcaseProps) {
       : STUDIO_APPS.filter((item) => item.category === activeFilter);
 
   const gridClassName =
-    activeFilter === 'game'
-      ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
-      : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+    activeFilter === 'all'
+      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
+      : 'grid grid-cols-1 md:grid-cols-2 gap-6';
 
   return (
     <section id="apps" className="py-16 sm:py-20 lg:py-24 border-t border-slate-800/80">
@@ -35,7 +35,7 @@ export function AppsShowcase({ onSelectApp }: AppsShowcaseProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-amber-400 tracking-wide mb-2">
-              Android Portfolio · 5 Published Titles
+              Android Portfolio · {STUDIO_APPS.length} Published Titles
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 mb-3">
               Apps &amp; Games
@@ -70,7 +70,11 @@ export function AppsShowcase({ onSelectApp }: AppsShowcaseProps) {
                   }`}
                 >
                   <span>{option.label}</span>
-                  <span className={`ml-1.5 font-mono tabular-nums text-xs ${isSelected ? 'text-indigo-200' : 'text-slate-500'}`}>
+                  <span
+                    className={`ml-1.5 font-mono tabular-nums text-xs ${
+                      isSelected ? 'text-indigo-200' : 'text-slate-500'
+                    }`}
+                  >
                     ({count})
                   </span>
                 </button>
@@ -79,61 +83,75 @@ export function AppsShowcase({ onSelectApp }: AppsShowcaseProps) {
           </div>
         </div>
 
-        {/* Asymmetric Bento Portfolio Grid */}
+        {/* Balanced Portfolio Grid */}
         <div className={gridClassName}>
-          {filteredApps.map((app) => {
-            const isFeaturedWide = activeFilter === 'all' && app.featured;
-
-            return (
-              <article
-                key={app.id}
-                className={`group flex flex-col rounded-xl bg-[#11192C] border border-slate-800 hover:border-slate-700 transition-colors duration-150 overflow-hidden ${
-                  isFeaturedWide ? 'md:col-span-2 lg:col-span-2 lg:grid lg:grid-cols-12' : ''
-                }`}
-              >
-                {/* Media Frame */}
+          {filteredApps.map((app) => (
+            <article
+              key={app.id}
+              className="group flex flex-col rounded-xl bg-[#11192C] border border-slate-800 hover:border-slate-700 transition-colors duration-150 overflow-hidden"
+            >
+              {/* Media Frame */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0F172A] border-b border-slate-800">
+                <StudioImage
+                  src={app.imagePath}
+                  alt={app.imageAlt}
+                  fallbackTitle={app.name}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
                 <div
-                  className={`relative overflow-hidden bg-[#0F172A] ${
-                    isFeaturedWide
-                      ? 'aspect-[16/9] lg:aspect-auto lg:col-span-7 lg:h-full border-b lg:border-b-0 lg:border-r border-slate-800'
-                      : 'aspect-[4/3] w-full border-b border-slate-800'
-                  }`}
-                >
-                  <StudioImage
-                    src={app.imagePath}
-                    alt={app.imageAlt}
-                    fallbackTitle={app.name}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#11192C]/60 via-transparent to-transparent pointer-events-none"
-                  />
-                </div>
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#11192C]/60 via-transparent to-transparent pointer-events-none"
+                />
+              </div>
 
-                {/* Card Copy & Action */}
-                <div
-                  className={`flex flex-col justify-between p-6 ${
-                    isFeaturedWide ? 'lg:col-span-5 lg:p-7' : 'flex-1'
-                  }`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-3">
-                      <span className="text-amber-400 font-medium">{app.shortCategory}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{app.platform}</span>
-                    </div>
-
-                    <h3 className="font-display text-xl sm:text-[1.35rem] font-semibold tracking-tight text-slate-50 mb-3 leading-snug">
-                      {app.name}
-                    </h3>
-
-                    <p className="text-sm sm:text-[0.95rem] text-slate-300 leading-relaxed mb-6">
-                      {app.summary}
-                    </p>
+              {/* Card Copy & Actions */}
+              <div className="flex flex-col justify-between flex-1 p-6">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-2.5">
+                    <span className="text-amber-400 font-medium">{app.shortCategory}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{app.platform}</span>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/90 flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-[1.35rem] font-semibold tracking-tight text-slate-50 mb-2 leading-snug">
+                    {app.name}
+                  </h3>
+
+                  {app.packageId && (
+                    <p className="text-xs font-mono text-slate-400 break-all mb-3">
+                      {app.packageId}
+                    </p>
+                  )}
+
+                  <p className="text-sm sm:text-[0.95rem] text-slate-300 leading-relaxed mb-6">
+                    {app.summary}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-4 border-t border-slate-800/90">
+                  {app.playStoreUrl && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={app.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                      >
+                        <span>Google Play</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                      {app.privacyPolicyUrl && (
+                        <a
+                          href={app.privacyPolicyUrl}
+                          className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[40px] text-xs font-medium text-slate-300 hover:text-white border border-slate-700/80 hover:border-slate-600 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                        >
+                          <span>Privacy Policy</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-3">
                     <span className="text-xs text-slate-400 truncate">{app.processingMode}</span>
                     <button
                       type="button"
@@ -145,9 +163,9 @@ export function AppsShowcase({ onSelectApp }: AppsShowcaseProps) {
                     </button>
                   </div>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

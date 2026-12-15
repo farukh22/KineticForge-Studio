@@ -3,6 +3,7 @@ export type AppCategory = 'utility' | 'game';
 export interface StudioAppItem {
   id: string;
   name: string;
+  packageId?: string;
   shortCategory: string;
   category: AppCategory;
   platform: string;
@@ -12,6 +13,8 @@ export interface StudioAppItem {
   imageAlt: string;
   highlights: string[];
   privacyNote: string;
+  playStoreUrl?: string;
+  privacyPolicyUrl?: string;
   featured?: boolean;
 }
 
@@ -25,12 +28,18 @@ export interface LegalCredential {
   fullWidth?: boolean;
 }
 
+export interface PolicyExternalLink {
+  label: string;
+  href: string;
+}
+
 export interface PrivacyPolicySectionItem {
   id: string;
   number: string;
   title: string;
   paragraphs: string[];
   bullets?: string[];
+  links?: PolicyExternalLink[];
 }
 
 export const STUDIO_INFO = {
@@ -45,7 +54,7 @@ export const STUDIO_INFO = {
   udyamNumber: 'UDYAM-GJ-12-0009848',
   dunsNumber: '640439197',
   address: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, District Kheda, Gujarat – 387001, India',
-  privacyAddress: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, Kheda, Gujarat – 387001, India',
+  privacyAddress: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, District Kheda, Gujarat – 387001, India',
   supportEmail: 'contact@kineticforgestudio.in',
   supportPhone: '+91 9898195259',
   heroImage: '/src/assets/images/hero_kineticforge_studio_1796556426070.jpg',
@@ -104,6 +113,31 @@ export const LEGAL_CREDENTIALS: LegalCredential[] = [
 ];
 
 export const STUDIO_APPS: StudioAppItem[] = [
+  {
+    id: 'scientific-calculator-991',
+    name: 'Scientific Calculator 991',
+    packageId: 'com.kineticforgestudio.scientificcalculator',
+    shortCategory: 'Scientific Calculator',
+    category: 'utility',
+    platform: 'Android',
+    processingMode: '100% Offline Math Engine',
+    summary:
+      'Offline scientific calculator featuring S⇔D fractions, EQN equation solver, function graphing, BASE-N conversions, unit converter, and True Night OLED mode.',
+    imagePath: '/src/assets/images/app_scientific_calc_991_1797337504520.jpg',
+    imageAlt:
+      'Scientific Calculator 991 on a dark-slate Android smartphone displaying a True Night OLED parabolic graph alongside an engineering ruler',
+    highlights: [
+      '100% offline scientific math engine with natural S⇔D fraction toggles, EQN linear/polynomial equation solver, and engineering notation.',
+      'Interactive 2D function graphing, BASE-N programmer calculations (DEC, HEX, BIN, OCT), and comprehensive unit converter.',
+      'True Night OLED dark display engineered for low-glare study and lab sessions, with calculation history and preferences stored locally via Android SharedPreferences.',
+    ],
+    privacyNote:
+      'Calculation history and settings are stored strictly locally via Android SharedPreferences with no user account required. Uses Google AdMob banner ads with regional consent managed via Google UMP (Settings → Ad Privacy Settings).',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.kineticforgestudio.scientificcalculator',
+    privacyPolicyUrl: '/privacy-calculator-991.html',
+    featured: true,
+  },
   {
     id: 'geotag-pro',
     name: 'GeoTag Pro: GPS Map Camera',
@@ -192,8 +226,7 @@ export const STUDIO_APPS: StudioAppItem[] = [
     category: 'game',
     platform: 'Android',
     processingMode: 'Fast-Paced Sessions',
-    summary:
-      'Fast-paced casual multiplayer and tabletop dice game.',
+    summary: 'Fast-paced casual multiplayer and tabletop dice game.',
     imagePath: '/src/assets/images/app_tug_dice_1796556430859.jpg',
     imageAlt:
       'Tug Dice matte obsidian and electric indigo precision dice with warm amber pips on a dark slate tabletop board',
@@ -209,17 +242,18 @@ export const STUDIO_APPS: StudioAppItem[] = [
 
 export const PRIVACY_POLICY = {
   title: 'Privacy Policy — KineticForge Studio (Gujarat Construction)',
-  effectiveDate: 'December 2026',
+  effectiveDate: 'December 15, 2026',
   intro:
-    'This Privacy Policy describes how KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION, handles information across our Android applications, casual games, and official website.',
+    'This Privacy Policy describes how KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION, handles information across our official website and Android applications—including Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), GeoTag Pro, Photo Puzzle, PDF-Tools, NovaCalc Pro, and Tug Dice.',
   sections: [
     {
       id: 'data-collection',
       number: '01.',
       title: 'Data Collection & Local Processing',
       paragraphs: [
-        'KineticForge Studio builds utility applications and casual mobile games with a local-first architecture. Whenever possible, our apps process user files, PDF documents, site photographs, calculation histories, and game states locally on your Android device rather than transmitting them to external servers.',
-        'We do not require user account registration, login walls, or personal profile creation to use our core utilities or puzzle games. Any files you generate—such as GPS-stamped site photographs or merged PDF reports—remain under your direct control on your device storage until you choose to share or delete them.',
+        'KineticForge Studio builds utility applications and casual mobile games with a local-first architecture. KineticForge Studio and GUJARAT CONSTRUCTION do not directly collect, sell, or store personal data on proprietary servers, and no user account or sign-in is required to use our apps.',
+        'For Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), the mathematical calculation engine runs 100% offline. Calculation history, angle/display preferences, and app settings are stored strictly locally on your device using Android SharedPreferences and are never transmitted to KineticForge Studio.',
+        'Across our broader portfolio—including GPS-stamped field photos, merged PDF documents, and casual puzzle game progress—user files and app states are processed and kept locally on your Android device whenever possible, remaining under your control until you choose to export, share, or delete them.',
       ],
     },
     {
@@ -227,30 +261,50 @@ export const PRIVACY_POLICY = {
       number: '02.',
       title: 'Third-Party Services & Ads',
       paragraphs: [
-        'To keep our free Android utilities and casual games accessible worldwide, certain releases integrate trusted third-party SDKs provided by Google, specifically Google AdMob and Google Play Services.',
-        'These third-party services may automatically collect limited technical information necessary to serve relevant or non-personalized advertisements, verify app integrity, and diagnose software crashes. Depending on your device settings and regional consent preferences, this technical data may include:',
+        'To keep our free Android utilities and casual games accessible worldwide, apps including Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator) integrate third-party banner advertising through Google AdMob (Google Mobile Ads SDK) as well as standard Google Play Services.',
+        'When displaying banner ads or maintaining app stability, Google AdMob and Google Mobile Ads SDK may automatically collect and share limited technical data—encrypted in transit—for advertising, analytics, and fraud prevention purposes:',
       ],
       bullets: [
-        'Device identifiers such as the Google Advertising ID (AAID), which you can reset or opt out of in your Android system settings.',
-        'App crash logs, performance diagnostics, and anonymized stability metrics used strictly to identify and resolve defects.',
-        'Approximate non-precise device metadata (such as Android OS version, screen size, and language) required by Google Play Services and Google AdMob to operate reliably.',
+        'Device or other IDs (such as the Google Advertising ID / AAID), which you can reset or limit in your Android device settings.',
+        'Approximate location derived from your IP address for regional ad delivery and compliance.',
+        'App interactions (such as ad impressions, clicks, and basic interaction events) used to measure ad delivery and prevent invalid traffic.',
+        'Crash logs and diagnostics (performance data and error reports) used strictly to maintain app stability and resolve software defects.',
+      ],
+      links: [
+        {
+          label: 'Google Privacy Policy',
+          href: 'https://policies.google.com/privacy',
+        },
+        {
+          label: 'How Google uses information from partner sites and apps',
+          href: 'https://policies.google.com/technologies/partner-sites',
+        },
+      ],
+    },
+    {
+      id: 'regional-consent',
+      number: '03.',
+      title: 'Regional Privacy Consent (Google UMP)',
+      paragraphs: [
+        'For users in the European Economic Area (EEA), the United Kingdom (UK), and applicable US states, Scientific Calculator 991 and compatible ad-supported KineticForge Studio apps use Google’s User Messaging Platform (UMP) SDK to request and respect your regional privacy and advertising consent choices before loading personalized ads.',
+        'You can review, update, or withdraw your advertising consent preferences at any time directly inside Scientific Calculator 991 by navigating to Settings → Ad Privacy Settings.',
       ],
     },
     {
       id: 'childrens-privacy',
-      number: '03.',
+      number: '04.',
       title: "Children's Privacy",
       paragraphs: [
-        'Our applications and mobile games are intended for a general audience unless explicitly marked otherwise on their respective Google Play Store listing. KineticForge Studio and GUJARAT CONSTRUCTION do not knowingly collect, solicit, or store personally identifiable information from children under the age of 13.',
-        'If you are a parent or legal guardian and believe that a child under 13 has provided personal information through any of our support channels or services, please contact us immediately using the details below so we can promptly review and remove the information.',
+        'Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator) and our other applications are general-audience utilities and casual games unless explicitly designated otherwise on Google Play. Our apps are not directed to children under the age of 13, and KineticForge Studio / GUJARAT CONSTRUCTION do not knowingly collect personally identifiable information from children under 13.',
+        'If you are a parent or legal guardian and believe that a child under 13 has provided personal information through our support channels or services, please contact us using the details below so we can promptly review and remove the information.',
       ],
     },
     {
       id: 'contact-details',
-      number: '04.',
+      number: '05.',
       title: 'Contact Details & Policy Updates',
       paragraphs: [
-        'We may update this Privacy Policy periodically to reflect new Android releases, regulatory requirements, or platform compliance updates. Any revisions will be posted directly on this page with an updated effective date.',
+        'We may update this Privacy Policy periodically to reflect new Android releases, SDK updates, or regulatory changes. Any updates take effect when posted on this page and on our standalone app policy pages.',
         'For privacy inquiries, data questions, Google Play verification correspondence, or technical support, please contact our registered office:',
       ],
     },
