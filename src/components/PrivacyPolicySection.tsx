@@ -127,19 +127,31 @@ export function PrivacyPolicySection() {
                 {PRIVACY_POLICY.title}
               </h2>
               <p className="text-sm text-slate-400 leading-relaxed mb-6">
-                Applies to Scientific Calculator 991 and all Android utilities and casual mobile games published under KineticForge Studio by GUJARAT CONSTRUCTION.
+                Applies to GPS Fields Area Measure, Scientific Calculator 991, and all Android utilities and casual mobile games published under KineticForge Studio by GUJARAT CONSTRUCTION.
               </p>
 
               <div className="mb-6 pt-4 border-t border-slate-800/80">
-                <p className="text-xs font-medium text-slate-400 mb-2">
-                  Standalone App Policy URL
+                <p className="text-xs font-medium text-slate-400 mb-2.5">
+                  Standalone App Policy URLs
                 </p>
-                <a
-                  href="/privacy-calculator-991.html"
-                  className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
-                >
-                  Scientific Calculator 991 Privacy Policy
-                </a>
+                <ul className="space-y-2">
+                  <li>
+                    <a
+                      href="/privacy-gps-fields-area-measure.html"
+                      className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      GPS Fields Area Measure Privacy Policy
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/privacy-calculator-991.html"
+                      className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      Scientific Calculator 991 Privacy Policy
+                    </a>
+                  </li>
+                </ul>
               </div>
 
               <nav aria-label="Privacy Policy Sections" className="hidden lg:block mb-7">

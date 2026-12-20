@@ -114,6 +114,31 @@ export const LEGAL_CREDENTIALS: LegalCredential[] = [
 
 export const STUDIO_APPS: StudioAppItem[] = [
   {
+    id: 'gps-fields-area-measure',
+    name: 'GPS Fields Area Measure',
+    packageId: 'com.gpsfieldsareameasure.gpsareacalculator',
+    shortCategory: 'Field Measurement Utility',
+    category: 'utility',
+    platform: 'Android',
+    processingMode: 'On-Device GPS & Local Saves',
+    summary:
+      'GPS land area and perimeter measurement utility featuring GPS Walk Mode, polygon mapping, OpenStreetMap & Esri World Imagery layers, and PDF/PNG report export.',
+    imagePath: '/src/assets/images/app_gps_fields_area_1797727004457.jpg',
+    imageAlt:
+      'GPS Fields Area Measure on a dark-slate Android smartphone showing a satellite farmland boundary polygon with warm amber GPS corner pins beside a steel scale ruler',
+    highlights: [
+      'Measure land plots, fields, and perimeters using on-device GPS Walk Mode or manual boundary pin placement on satellite and street map layers.',
+      'Optional city and area search via OpenStreetMap & Nominatim, plus high-resolution Esri World Imagery map tiles.',
+      'Export PDF or PNG field reports with an optional "Include GPS Location / Geo-Tag" toggle; saved plots and unit preferences remain strictly local on your device.',
+    ],
+    privacyNote:
+      'Location access runs solely on-device to center the map, record GPS Walk Mode points, and optionally stamp coordinates onto exported PDF/PNG reports (toggleable anytime via "Include GPS Location / Geo-Tag"). Saved plots are stored locally and never uploaded to KineticForge Studio servers. Uses Google AdMob (banner, interstitial, optional rewarded ads). Estimates are for planning purposes and not a substitute for certified legal land surveys.',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.gpsfieldsareameasure.gpsareacalculator',
+    privacyPolicyUrl: '/privacy-gps-fields-area-measure.html',
+    featured: true,
+  },
+  {
     id: 'scientific-calculator-991',
     name: 'Scientific Calculator 991',
     packageId: 'com.kineticforgestudio.scientificcalculator',
@@ -242,9 +267,9 @@ export const STUDIO_APPS: StudioAppItem[] = [
 
 export const PRIVACY_POLICY = {
   title: 'Privacy Policy — KineticForge Studio (Gujarat Construction)',
-  effectiveDate: 'December 15, 2026',
+  effectiveDate: 'December 19, 2026',
   intro:
-    'This Privacy Policy describes how KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION, handles information across our official website and Android applications—including Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), GeoTag Pro, Photo Puzzle, PDF-Tools, NovaCalc Pro, and Tug Dice.',
+    'This Privacy Policy describes how KineticForge Studio, the software development and mobile game publishing unit of GUJARAT CONSTRUCTION, handles information across our official website and Android applications—including GPS Fields Area Measure (com.gpsfieldsareameasure.gpsareacalculator), Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), GeoTag Pro, Photo Puzzle, PDF-Tools, NovaCalc Pro, and Tug Dice.',
   sections: [
     {
       id: 'data-collection',
@@ -252,17 +277,37 @@ export const PRIVACY_POLICY = {
       title: 'Data Collection & Local Processing',
       paragraphs: [
         'KineticForge Studio builds utility applications and casual mobile games with a local-first architecture. KineticForge Studio and GUJARAT CONSTRUCTION do not directly collect, sell, or store personal data on proprietary servers, and no user account or sign-in is required to use our apps.',
+        'For GPS Fields Area Measure (com.gpsfieldsareameasure.gpsareacalculator), precise and approximate location access is requested solely on-device to center the map, record boundary points during GPS Walk Mode, and optionally include coordinates and area names in exported PDF or PNG reports (which users can disable anytime via the in-app "Include GPS Location / Geo-Tag" toggle). Saved land plots and unit preferences are stored strictly locally on your device and are never uploaded to KineticForge Studio servers.',
         'For Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), the mathematical calculation engine runs 100% offline. Calculation history, angle/display preferences, and app settings are stored strictly locally on your device using Android SharedPreferences and are never transmitted to KineticForge Studio.',
         'Across our broader portfolio—including GPS-stamped field photos, merged PDF documents, and casual puzzle game progress—user files and app states are processed and kept locally on your Android device whenever possible, remaining under your control until you choose to export, share, or delete them.',
       ],
     },
     {
-      id: 'third-party-services',
+      id: 'map-tiles-and-search',
       number: '02.',
+      title: 'Map Tiles, Area Search & Accuracy Notice',
+      paragraphs: [
+        'In GPS Fields Area Measure (com.gpsfieldsareameasure.gpsareacalculator), map rendering and optional city or area search connect directly to third-party mapping services: OpenStreetMap & Nominatim for street map tiles and geocoding search, and Esri World Imagery for satellite map tiles.',
+        'Accuracy Notice: GPS area and perimeter calculations generated by GPS Fields Area Measure are estimates intended for planning and reference purposes only, and are not a substitute for certified legal land surveys performed by licensed professionals.',
+      ],
+      links: [
+        {
+          label: 'OpenStreetMap & Nominatim Privacy Policy',
+          href: 'https://wiki.osmfoundation.org/wiki/Privacy_Policy',
+        },
+        {
+          label: 'Esri Privacy Overview (Esri World Imagery)',
+          href: 'https://www.esri.com/en-us/privacy/overview',
+        },
+      ],
+    },
+    {
+      id: 'third-party-services',
+      number: '03.',
       title: 'Third-Party Services & Ads',
       paragraphs: [
-        'To keep our free Android utilities and casual games accessible worldwide, apps including Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator) integrate third-party banner advertising through Google AdMob (Google Mobile Ads SDK) as well as standard Google Play Services.',
-        'When displaying banner ads or maintaining app stability, Google AdMob and Google Mobile Ads SDK may automatically collect and share limited technical data—encrypted in transit—for advertising, analytics, and fraud prevention purposes:',
+        'To keep our free Android utilities and casual games accessible worldwide, apps including Scientific Calculator 991 (banner ads) and GPS Fields Area Measure (banner, interstitial, and optional rewarded ads) integrate third-party advertising through Google AdMob (Google Mobile Ads SDK) as well as standard Google Play Services.',
+        'When displaying ads or maintaining app stability, Google AdMob and Google Mobile Ads SDK may automatically collect and share limited technical data—encrypted in transit—for advertising, analytics, and fraud prevention purposes:',
       ],
       bullets: [
         'Device or other IDs (such as the Google Advertising ID / AAID), which you can reset or limit in your Android device settings.',
@@ -283,7 +328,7 @@ export const PRIVACY_POLICY = {
     },
     {
       id: 'regional-consent',
-      number: '03.',
+      number: '04.',
       title: 'Regional Privacy Consent (Google UMP)',
       paragraphs: [
         'For users in the European Economic Area (EEA), the United Kingdom (UK), and applicable US states, Scientific Calculator 991 and compatible ad-supported KineticForge Studio apps use Google’s User Messaging Platform (UMP) SDK to request and respect your regional privacy and advertising consent choices before loading personalized ads.',
@@ -292,16 +337,16 @@ export const PRIVACY_POLICY = {
     },
     {
       id: 'childrens-privacy',
-      number: '04.',
+      number: '05.',
       title: "Children's Privacy",
       paragraphs: [
-        'Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator) and our other applications are general-audience utilities and casual games unless explicitly designated otherwise on Google Play. Our apps are not directed to children under the age of 13, and KineticForge Studio / GUJARAT CONSTRUCTION do not knowingly collect personally identifiable information from children under 13.',
+        'GPS Fields Area Measure (com.gpsfieldsareameasure.gpsareacalculator), Scientific Calculator 991 (com.kineticforgestudio.scientificcalculator), and our other applications are general-audience utilities and casual games unless explicitly designated otherwise on Google Play. Our apps are not directed to children under the age of 13, and KineticForge Studio / GUJARAT CONSTRUCTION do not knowingly collect personally identifiable information from children under 13.',
         'If you are a parent or legal guardian and believe that a child under 13 has provided personal information through our support channels or services, please contact us using the details below so we can promptly review and remove the information.',
       ],
     },
     {
       id: 'contact-details',
-      number: '05.',
+      number: '06.',
       title: 'Contact Details & Policy Updates',
       paragraphs: [
         'We may update this Privacy Policy periodically to reflect new Android releases, SDK updates, or regulatory changes. Any updates take effect when posted on this page and on our standalone app policy pages.',
