@@ -15,11 +15,21 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'privacy', label: 'Privacy Policy', href: '#privacy' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onHomeRoute?: boolean;
+  onNavigateSection?: (selector: string) => void;
+}
+
+export function Navbar({ onHomeRoute = true, onNavigateSection }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   useEffect(() => {
+    if (!onHomeRoute) {
+      setActiveSection('privacy');
+      return;
+    }
+
     const sectionIds = NAV_ITEMS.map((item) => item.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -44,11 +54,15 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [onHomeRoute]);
 
   const handleNavigate = (href: string, id: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
+    if (onNavigateSection) {
+      onNavigateSection(href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -7,8 +7,17 @@ const FOOTER_LINKS = [
   { label: 'Privacy Policy', href: '#privacy' },
 ];
 
-export function Footer() {
+interface FooterProps {
+  onNavigateSection?: (selector: string) => void;
+  onOpenBvrPolicy?: () => void;
+}
+
+export function Footer({ onNavigateSection, onOpenBvrPolicy }: FooterProps) {
   const handleNavigate = (href: string) => {
+    if (onNavigateSection) {
+      onNavigateSection(href);
+      return;
+    }
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -67,13 +76,29 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <p>
-            Copyright © 2026 KineticForge Studio — A Unit of GUJARAT CONSTRUCTION. All rights reserved.
-          </p>
-          <p className="font-mono tabular-nums text-slate-500">
-            UDYAM: {STUDIO_INFO.udyamNumber} · D-U-N-S®: {STUDIO_INFO.dunsNumber}
-          </p>
+        <div className="pt-6 flex flex-col gap-3 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p>
+              Copyright © 2026 KineticForge Studio — A Unit of GUJARAT CONSTRUCTION. All rights reserved.
+            </p>
+            <p className="font-mono tabular-nums text-slate-500">
+              UDYAM: {STUDIO_INFO.udyamNumber} · D-U-N-S®: {STUDIO_INFO.dunsNumber}
+            </p>
+          </div>
+          <div>
+            <a
+              href="/privacy-policy-bvr"
+              onClick={(e) => {
+                if (onOpenBvrPolicy) {
+                  e.preventDefault();
+                  onOpenBvrPolicy();
+                }
+              }}
+              className="text-xs text-slate-400 hover:text-indigo-300 underline decoration-slate-700 hover:decoration-indigo-400/50 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+            >
+              Screen Off Video Recorder: BVR — Privacy Policy
+            </a>
+          </div>
         </div>
       </div>
     </footer>

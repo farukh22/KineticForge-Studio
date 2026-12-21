@@ -90,7 +90,11 @@ function PolicyDocumentBody() {
   );
 }
 
-export function PrivacyPolicySection() {
+interface PrivacyPolicySectionProps {
+  onOpenBvrPolicy?: () => void;
+}
+
+export function PrivacyPolicySection({ onOpenBvrPolicy }: PrivacyPolicySectionProps) {
   const [readerOpen, setReaderOpen] = useState(false);
 
   useEffect(() => {
@@ -135,6 +139,20 @@ export function PrivacyPolicySection() {
                   Standalone App Policy URLs
                 </p>
                 <ul className="space-y-2">
+                  <li>
+                    <a
+                      href="/privacy-policy-bvr"
+                      onClick={(e) => {
+                        if (onOpenBvrPolicy) {
+                          e.preventDefault();
+                          onOpenBvrPolicy();
+                        }
+                      }}
+                      className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      Screen Off Video Recorder: BVR — Privacy Policy
+                    </a>
+                  </li>
                   <li>
                     <a
                       href="/privacy-gps-fields-area-measure.html"
