@@ -8,23 +8,35 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PrivacyPolicySection } from './components/PrivacyPolicySection';
+import { WtmpPrivacyPolicyPage } from './components/WtmpPrivacyPolicyPage';
 import type { StudioAppItem } from './data/studio';
 
 const HOME_TITLE =
   'KineticForge Studio — Software & Mobile Game Publishing Unit of GUJARAT CONSTRUCTION';
 const BVR_POLICY_TITLE =
   'Privacy Policy — Screen Off Video Recorder: BVR | KineticForge Studio';
+const WTMP_POLICY_TITLE =
+  'Privacy Policy — WTMP: TouchGuard Phone Alarm | KineticForge Studio';
 
-function isBvrPolicyPath(pathname: string): boolean {
+type ActiveRoute = 'home' | 'bvr-policy' | 'wtmp-policy';
+
+function resolveRoute(pathname: string): ActiveRoute {
   const normalized = pathname.replace(/\/+$/, '');
-  return normalized === '/privacy-policy-bvr' || normalized === '/privacy-policy-bvr.html';
+  if (normalized === '/privacy-policy-bvr' || normalized === '/privacy-policy-bvr.html') {
+    return 'bvr-policy';
+  }
+  if (normalized === '/wtmp-privacy-policy' || normalized === '/wtmp-privacy-policy.html') {
+    return 'wtmp-policy';
+  }
+  return 'home';
 }
 
 export default function App() {
   const [pathname, setPathname] = useState<string>(() => window.location.pathname);
   const [selectedApp, setSelectedApp] = useState<StudioAppItem | null>(null);
 
-  const showingBvrPolicy = isBvrPolicyPath(pathname);
+  const activeRoute = resolveRoute(pathname);
+  const onHomeRoute = activeRoute === 'home';
 
   useEffect(() => {
     const handlePopState = () => {
@@ -35,8 +47,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = showingBvrPolicy ? BVR_POLICY_TITLE : HOME_TITLE;
-  }, [showingBvrPolicy]);
+    if (activeRoute === 'bvr-policy') {
+      document.title = BVR_POLICY_TITLE;
+    } else if (activeRoute === 'wtmp-policy') {
+      document.title = WTMP_POLICY_TITLE;
+    } else {
+      document.title = HOME_TITLE;
+    }
+  }, [activeRoute]);
 
   const scrollToSelector = (selector: string) => {
     window.requestAnimationFrame(() => {
@@ -48,7 +66,7 @@ export default function App() {
   };
 
   const handleNavigateHomeSection = (selector: string) => {
-    if (showingBvrPolicy) {
+    if (!onHomeRoute) {
       window.history.pushState({}, '', '/');
       setPathname('/');
       if (selector === '#home') {
@@ -68,35 +86,54 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenWtmpPolicy = () => {
+    setSelectedApp(null);
+    window.history.pushState({}, '', '/wtmp-privacy-policy');
+    setPathname('/wtmp-privacy-policy');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleBackHome = () => {
     window.history.pushState({}, '', '/');
     setPathname('/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const skipHref =
+    activeRoute === 'bvr-policy'
+      ? '#bvr-policy-title'
+      : activeRoute === 'wtmp-policy'
+        ? '#wtmp-policy-title'
+        : '#home';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0B1120] text-slate-100">
       <a
-        href={showingBvrPolicy ? '#bvr-policy-title' : '#home'}
+        href={skipHref}
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
 
       <Navbar
-        onHomeRoute={!showingBvrPolicy}
+        onHomeRoute={onHomeRoute}
         onNavigateSection={handleNavigateHomeSection}
       />
 
       <main className="flex-1">
-        {showingBvrPolicy ? (
+        {activeRoute === 'bvr-policy' ? (
           <BvrPrivacyPolicyPage onBackHome={handleBackHome} />
+        ) : activeRoute === 'wtmp-policy' ? (
+          <WtmpPrivacyPolicyPage onBackHome={handleBackHome} />
         ) : (
           <>
             <HeroSection />
             <AppsShowcase onSelectApp={setSelectedApp} />
             <AboutLegalSection />
-            <PrivacyPolicySection onOpenBvrPolicy={handleOpenBvrPolicy} />
+            <PrivacyPolicySection
+              onOpenBvrPolicy={handleOpenBvrPolicy}
+              onOpenWtmpPolicy={handleOpenWtmpPolicy}
+            />
             <ContactSupportSection />
           </>
         )}
@@ -105,9 +142,10 @@ export default function App() {
       <Footer
         onNavigateSection={handleNavigateHomeSection}
         onOpenBvrPolicy={handleOpenBvrPolicy}
+        onOpenWtmpPolicy={handleOpenWtmpPolicy}
       />
 
-      {!showingBvrPolicy && (
+      {onHomeRoute && (
         <AppDetailModal
           app={selectedApp}
           onClose={() => setSelectedApp(null)}

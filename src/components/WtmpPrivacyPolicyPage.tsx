@@ -1,0 +1,380 @@
+import { ArrowLeft, Printer } from 'lucide-react';
+import { STUDIO_INFO } from '../data/studio';
+
+interface WtmpPrivacyPolicyPageProps {
+  onBackHome: () => void;
+}
+
+const WTMP_TOC = [
+  { id: 'wtmp-section-1', number: '01.', title: 'Overview & Local-First Privacy' },
+  { id: 'wtmp-section-2', number: '02.', title: 'Data Stored Locally on Your Device' },
+  { id: 'wtmp-section-3', number: '03.', title: 'Optional Gallery Export & Google Drive Backup' },
+  { id: 'wtmp-section-4', number: '04.', title: 'Sensitive Permissions Explained' },
+  { id: 'wtmp-section-5', number: '05.', title: 'Third-Party Advertising (Google AdMob)' },
+  { id: 'wtmp-section-6', number: '06.', title: 'Data Deletion & Uninstall' },
+  { id: 'wtmp-section-7', number: '07.', title: "Children's Privacy" },
+  { id: 'wtmp-section-8', number: '08.', title: 'Changes & Contact' },
+];
+
+export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps) {
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <section
+      aria-labelledby="wtmp-policy-title"
+      className="py-12 sm:py-16 lg:py-20"
+    >
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Action Row */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 no-print">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackHome();
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-slate-200 hover:text-white bg-[#11192C] hover:bg-slate-800 border border-slate-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          >
+            <ArrowLeft className="w-4 h-4 text-indigo-400" aria-hidden="true" />
+            <span>Back to Home</span>
+          </a>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/wtmp-privacy-policy.html"
+              className="text-xs sm:text-sm text-slate-400 hover:text-slate-100 underline decoration-slate-700 underline-offset-4 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+            >
+              Standalone HTML Version
+            </a>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-transparent hover:bg-slate-800/70 border border-slate-800 hover:border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            >
+              <Printer className="w-4 h-4 text-slate-400" aria-hidden="true" />
+              <span>Print Policy</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Sticky Table of Contents */}
+          <aside className="lg:col-span-4 no-print">
+            <div className="lg:sticky lg:top-24 rounded-xl bg-[#11192C] border border-slate-800 p-6">
+              <p className="text-xs font-medium text-amber-400 tracking-wide mb-2">
+                Effective Date · December 22, 2026
+              </p>
+              <h2 className="font-display text-lg font-semibold text-slate-50 mb-1.5">
+                Table of Contents
+              </h2>
+              <p className="text-xs text-slate-400 mb-5">
+                WTMP: TouchGuard Phone Alarm
+              </p>
+
+              <nav aria-label="Privacy Policy Table of Contents">
+                <ul className="space-y-1.5 border-t border-slate-800/80 pt-4">
+                  {WTMP_TOC.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="flex items-baseline gap-2.5 py-1.5 text-sm text-slate-400 hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                      >
+                        <span className="font-mono text-xs text-indigo-400 tabular-nums shrink-0">
+                          {item.number}
+                        </span>
+                        <span>{item.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </aside>
+
+          {/* Main Policy Document */}
+          <article className="lg:col-span-8 rounded-xl bg-[#11192C] border border-slate-800 p-6 sm:p-8 lg:p-10">
+            <p className="text-xs font-medium text-amber-400 tracking-wide mb-3">
+              App Privacy Policy · Android Utility
+            </p>
+            <h1
+              id="wtmp-policy-title"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 leading-tight mb-6"
+            >
+              Privacy Policy — WTMP: TouchGuard Phone Alarm
+            </h1>
+
+            {/* Policy Metadata Grid */}
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 mb-8 border-b border-slate-800/80 text-sm">
+              <div>
+                <dt className="text-xs text-slate-400 mb-1">Effective Date</dt>
+                <dd className="font-mono tabular-nums text-slate-100">December 22, 2026</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-slate-400 mb-1">Developer</dt>
+                <dd className="text-slate-100 font-medium">{STUDIO_INFO.brandName}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-slate-400 mb-1">Package Name</dt>
+                <dd className="font-mono text-xs sm:text-sm text-indigo-300 break-all">
+                  com.wtmp.whotouchedmyphone
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-slate-400 mb-1">Contact Email</dt>
+                <dd>
+                  <a
+                    href={`mailto:${STUDIO_INFO.supportEmail}`}
+                    className="font-mono text-xs sm:text-sm text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                  >
+                    {STUDIO_INFO.supportEmail}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="space-y-9">
+              {/* Section 1 */}
+              <div id="wtmp-section-1" className="scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">01.</span>
+                  <span>Overview &amp; Local-First Privacy</span>
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <strong className="text-slate-100 font-semibold">WTMP: TouchGuard Phone Alarm</strong>{' '}
+                  (Package:{' '}
+                  <span className="font-mono text-xs sm:text-sm text-slate-200 break-all">
+                    com.wtmp.whotouchedmyphone
+                  </span>
+                  ) is a local-first anti-theft and intruder detection app. KineticForge Studio does NOT operate any backend servers to collect, view, or store your intruder photos, PINs, or security logs.
+                </p>
+              </div>
+
+              {/* Section 2 */}
+              <div id="wtmp-section-2" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">02.</span>
+                  <span>Data Stored Locally on Your Device</span>
+                </h2>
+                <ul className="space-y-3 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">Intruder Photos &amp; Event Logs:</strong>{' '}
+                    Captured front-camera photos and timestamps (wrong PIN attempts, motion/charger/pocket alerts, or optional Safe Place unlock logs) are stored privately inside the app&rsquo;s internal storage on your device.
+                  </li>
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">App PIN &amp; Preferences:</strong>{' '}
+                    Your disarm PIN and app settings remain strictly on your device. Biometric authentication (fingerprint/face unlock) is handled solely by Android&rsquo;s system{' '}
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">BiometricPrompt</span>; the app never accesses or stores biometric data.
+                  </li>
+                </ul>
+              </div>
+
+              {/* Section 3 */}
+              <div id="wtmp-section-3" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">03.</span>
+                  <span>Optional Gallery Export &amp; Google Drive Cloud Backup</span>
+                </h2>
+                <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <ul className="space-y-3 pl-5 list-disc marker:text-amber-400">
+                    <li className="pl-1">
+                      <strong className="text-slate-100 font-semibold">
+                        Gallery / Google Photos Folder (Optional):
+                      </strong>{' '}
+                      Only when explicitly enabled by the user, stamped copies of alert photos are exported to the device&rsquo;s{' '}
+                      <span className="font-mono text-xs sm:text-sm text-slate-200">
+                        Pictures/WTMP_Alerts
+                      </span>{' '}
+                      folder so the user can back them up via Google Photos.
+                    </li>
+                    <li className="pl-1">
+                      <strong className="text-slate-100 font-semibold">
+                        Google Drive Backup (Optional):
+                      </strong>{' '}
+                      Only when explicitly connected by the user, the app requests the non-sensitive{' '}
+                      <span className="font-mono text-xs sm:text-sm text-indigo-300 break-all">
+                        https://www.googleapis.com/auth/drive.file
+                      </span>{' '}
+                      scope to create a folder named{' '}
+                      <strong className="text-slate-100 font-semibold">
+                        &ldquo;WTMP TouchGuard Alerts&rdquo;
+                      </strong>{' '}
+                      and upload alert photos directly from the device to the user&rsquo;s own personal Google Drive.
+                    </li>
+                    <li className="pl-1">
+                      The app cannot read, modify, or delete any other files in your Google Drive. You can disconnect Google Drive at any time inside Settings.
+                    </li>
+                  </ul>
+
+                  <div className="p-4 sm:p-5 rounded-lg bg-[#0B1120] border border-slate-800 text-sm text-slate-200 space-y-1.5">
+                    <p className="text-xs font-semibold text-amber-400 tracking-wide">
+                      Google API Limited Use Disclosure
+                    </p>
+                    <p className="leading-relaxed">
+                      WTMP: TouchGuard Phone Alarm&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the{' '}
+                      <a
+                        href="https://developers.google.com/terms/api-services-user-data-policy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                      >
+                        Google API Services User Data Policy
+                      </a>
+                      , including the Limited Use requirements.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Section 4 */}
+              <div id="wtmp-section-4" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">04.</span>
+                  <span>Sensitive Permissions Explained</span>
+                </h2>
+                <ul className="space-y-3 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">
+                      Camera &amp; Camera Foreground Service (
+                    </strong>
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">CAMERA</span>,{' '}
+                    <span className="font-mono text-xs sm:text-sm text-slate-200 break-all">
+                      FOREGROUND_SERVICE_CAMERA
+                    </span>
+                    <strong className="text-slate-100 font-semibold">):</strong> Used strictly while armed to capture silent front-camera intruder photos when an unauthorized unlock or alarm trigger occurs.
+                  </li>
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">Device Administrator (</strong>
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">
+                      BIND_DEVICE_ADMIN
+                    </span>{' '}
+                    —{' '}
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">
+                      &lt;watch-login /&gt;
+                    </span>{' '}
+                    <strong className="text-slate-100 font-semibold">policy only):</strong> Used solely to detect failed lock-screen PIN/pattern/password attempts. The app does NOT request or use permissions to wipe data, reset passwords, or lock the device remotely. Users can deactivate Device Admin and uninstall the app in one tap from Settings.
+                  </li>
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">
+                      Special-Use Foreground Service &amp; Sensors:
+                    </strong>{' '}
+                    Used to keep accelerometer (motion), proximity (pocket), and charger-unplug monitoring active while the screen is locked, with a persistent notification shown at all times while armed.
+                  </li>
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">Notifications:</strong> Required to display the active protection status notification.
+                  </li>
+                  <li className="pl-1">
+                    <strong className="text-slate-100 font-semibold">No Location Tracking:</strong> This app does not request or collect GPS or background location data.
+                  </li>
+                </ul>
+              </div>
+
+              {/* Section 5 */}
+              <div id="wtmp-section-5" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">05.</span>
+                  <span>Third-Party Advertising (Google AdMob)</span>
+                </h2>
+                <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <p>
+                    We use Google AdMob to display banner and interstitial ads. Google AdMob may automatically collect device identifiers (such as the Android Advertising ID), approximate location, IP address, app interaction data, and crash diagnostics to serve and measure ads in accordance with{' '}
+                    <a
+                      href="https://policies.google.com/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      Google&rsquo;s Privacy Policy
+                    </a>
+                    .
+                  </p>
+                  <p className="p-4 rounded-lg bg-[#0B1120] border border-slate-800 text-sm text-slate-200">
+                    Users can reset or opt out of personalized ads anytime via{' '}
+                    <strong className="text-amber-300 font-semibold">
+                      Android Settings &rarr; Google &rarr; Ads
+                    </strong>
+                    .
+                  </p>
+                </div>
+              </div>
+
+              {/* Section 6 */}
+              <div id="wtmp-section-6" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">06.</span>
+                  <span>Data Deletion &amp; Uninstall</span>
+                </h2>
+                <ul className="space-y-2.5 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  <li className="pl-1">
+                    Users can delete individual intruder reports/photos or clear all logs inside the Reports tab at any time.
+                  </li>
+                  <li className="pl-1">
+                    Uninstalling the app permanently deletes all locally stored intruder photos and settings. Photos previously backed up to Google Drive or exported to{' '}
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">
+                      Pictures/WTMP_Alerts
+                    </span>{' '}
+                    can be deleted directly by the user from Google Drive or their device Gallery.
+                  </li>
+                </ul>
+              </div>
+
+              {/* Section 7 */}
+              <div id="wtmp-section-7" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">07.</span>
+                  <span>Children&rsquo;s Privacy</span>
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
+                  This app is not directed to children under 13, and KineticForge Studio does not knowingly collect personal information from children.
+                </p>
+              </div>
+
+              {/* Section 8 */}
+              <div id="wtmp-section-8" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
+                  <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">08.</span>
+                  <span>Changes &amp; Contact</span>
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch] mb-4">
+                  Policy updates will be posted on this page with an updated Effective Date. For privacy questions or support, email{' '}
+                  <a
+                    href={`mailto:${STUDIO_INFO.supportEmail}`}
+                    className="font-mono text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                  >
+                    {STUDIO_INFO.supportEmail}
+                  </a>
+                  .
+                </p>
+                <address className="not-italic p-5 sm:p-6 rounded-lg bg-[#0B1120] border border-slate-800 space-y-2 text-sm text-slate-200">
+                  <p className="font-semibold text-slate-50">
+                    {STUDIO_INFO.legalEntity} (Unit: {STUDIO_INFO.brandName})
+                  </p>
+                  <p className="text-slate-300">{STUDIO_INFO.privacyAddress}</p>
+                  <p className="text-xs font-mono tabular-nums text-slate-400">
+                    UDYAM: {STUDIO_INFO.udyamNumber} · D-U-N-S®: {STUDIO_INFO.dunsNumber}
+                  </p>
+                  <p className="pt-1 text-slate-300">
+                    Email:{' '}
+                    <a
+                      href={`mailto:${STUDIO_INFO.supportEmail}`}
+                      className="font-mono text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      {STUDIO_INFO.supportEmail}
+                    </a>
+                  </p>
+                  <p className="text-slate-300">
+                    Phone:{' '}
+                    <span className="font-mono tabular-nums text-slate-100">
+                      {STUDIO_INFO.supportPhone}
+                    </span>
+                  </p>
+                </address>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}

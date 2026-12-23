@@ -10,9 +10,10 @@ const FOOTER_LINKS = [
 interface FooterProps {
   onNavigateSection?: (selector: string) => void;
   onOpenBvrPolicy?: () => void;
+  onOpenWtmpPolicy?: () => void;
 }
 
-export function Footer({ onNavigateSection, onOpenBvrPolicy }: FooterProps) {
+export function Footer({ onNavigateSection, onOpenBvrPolicy, onOpenWtmpPolicy }: FooterProps) {
   const handleNavigate = (href: string) => {
     if (onNavigateSection) {
       onNavigateSection(href);
@@ -85,7 +86,19 @@ export function Footer({ onNavigateSection, onOpenBvrPolicy }: FooterProps) {
               UDYAM: {STUDIO_INFO.udyamNumber} · D-U-N-S®: {STUDIO_INFO.dunsNumber}
             </p>
           </div>
-          <div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href="/wtmp-privacy-policy"
+              onClick={(e) => {
+                if (onOpenWtmpPolicy) {
+                  e.preventDefault();
+                  onOpenWtmpPolicy();
+                }
+              }}
+              className="text-xs text-slate-400 hover:text-indigo-300 underline decoration-slate-700 hover:decoration-indigo-400/50 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+            >
+              WTMP: TouchGuard Phone Alarm — Privacy Policy
+            </a>
             <a
               href="/privacy-policy-bvr"
               onClick={(e) => {

@@ -92,9 +92,13 @@ function PolicyDocumentBody() {
 
 interface PrivacyPolicySectionProps {
   onOpenBvrPolicy?: () => void;
+  onOpenWtmpPolicy?: () => void;
 }
 
-export function PrivacyPolicySection({ onOpenBvrPolicy }: PrivacyPolicySectionProps) {
+export function PrivacyPolicySection({
+  onOpenBvrPolicy,
+  onOpenWtmpPolicy,
+}: PrivacyPolicySectionProps) {
   const [readerOpen, setReaderOpen] = useState(false);
 
   useEffect(() => {
@@ -139,6 +143,20 @@ export function PrivacyPolicySection({ onOpenBvrPolicy }: PrivacyPolicySectionPr
                   Standalone App Policy URLs
                 </p>
                 <ul className="space-y-2">
+                  <li>
+                    <a
+                      href="/wtmp-privacy-policy"
+                      onClick={(e) => {
+                        if (onOpenWtmpPolicy) {
+                          e.preventDefault();
+                          onOpenWtmpPolicy();
+                        }
+                      }}
+                      className="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                    >
+                      WTMP: TouchGuard Phone Alarm — Privacy Policy
+                    </a>
+                  </li>
                   <li>
                     <a
                       href="/privacy-policy-bvr"
