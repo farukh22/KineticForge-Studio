@@ -6,14 +6,14 @@ interface WtmpPrivacyPolicyPageProps {
 }
 
 const WTMP_TOC = [
-  { id: 'wtmp-section-1', number: '01.', title: 'Overview & Local-First Privacy' },
+  { id: 'wtmp-section-1', number: '01.', title: 'Local-First Privacy Overview' },
   { id: 'wtmp-section-2', number: '02.', title: 'Data Stored Locally on Your Device' },
   { id: 'wtmp-section-3', number: '03.', title: 'Optional Gallery Export & Google Drive Backup' },
-  { id: 'wtmp-section-4', number: '04.', title: 'Sensitive Permissions Explained' },
+  { id: 'wtmp-section-4', number: '04.', title: 'Permissions & Why They Are Used' },
   { id: 'wtmp-section-5', number: '05.', title: 'Third-Party Advertising (Google AdMob)' },
-  { id: 'wtmp-section-6', number: '06.', title: 'Data Deletion & Uninstall' },
+  { id: 'wtmp-section-6', number: '06.', title: 'Data Retention, Deletion & Uninstall' },
   { id: 'wtmp-section-7', number: '07.', title: "Children's Privacy" },
-  { id: 'wtmp-section-8', number: '08.', title: 'Changes & Contact' },
+  { id: 'wtmp-section-8', number: '08.', title: 'Policy Updates & Contact' },
 ];
 
 export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps) {
@@ -64,7 +64,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
           <aside className="lg:col-span-4 no-print">
             <div className="lg:sticky lg:top-24 rounded-xl bg-[#11192C] border border-slate-800 p-6">
               <p className="text-xs font-medium text-amber-400 tracking-wide mb-2">
-                Effective Date · December 22, 2026
+                Effective Date · December 23, 2026
               </p>
               <h2 className="font-display text-lg font-semibold text-slate-50 mb-1.5">
                 Table of Contents
@@ -109,7 +109,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6 mb-8 border-b border-slate-800/80 text-sm">
               <div>
                 <dt className="text-xs text-slate-400 mb-1">Effective Date</dt>
-                <dd className="font-mono tabular-nums text-slate-100">December 22, 2026</dd>
+                <dd className="font-mono tabular-nums text-slate-100">December 23, 2026</dd>
               </div>
               <div>
                 <dt className="text-xs text-slate-400 mb-1">Developer</dt>
@@ -118,7 +118,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
               <div>
                 <dt className="text-xs text-slate-400 mb-1">Package Name</dt>
                 <dd className="font-mono text-xs sm:text-sm text-indigo-300 break-all">
-                  com.wtmp.whotouchedmyphone
+                  com.wtmp.whotouchedmyphone.touchguard
                 </dd>
               </div>
               <div>
@@ -139,15 +139,15 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
               <div id="wtmp-section-1" className="scroll-mt-24">
                 <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
                   <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">01.</span>
-                  <span>Overview &amp; Local-First Privacy</span>
+                  <span>Local-First Privacy Overview</span>
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
                   <strong className="text-slate-100 font-semibold">WTMP: TouchGuard Phone Alarm</strong>{' '}
                   (Package:{' '}
                   <span className="font-mono text-xs sm:text-sm text-slate-200 break-all">
-                    com.wtmp.whotouchedmyphone
+                    com.wtmp.whotouchedmyphone.touchguard
                   </span>
-                  ) is a local-first anti-theft and intruder detection app. KineticForge Studio does NOT operate any backend servers to collect, view, or store your intruder photos, PINs, or security logs.
+                  ) operates as a local-first anti-theft and intruder detection app. KineticForge Studio does not operate backend servers to collect, transmit, view, or store your intruder photos, PINs, or security event logs.
                 </p>
               </div>
 
@@ -160,12 +160,12 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                 <ul className="space-y-3 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
                   <li className="pl-1">
                     <strong className="text-slate-100 font-semibold">Intruder Photos &amp; Event Logs:</strong>{' '}
-                    Captured front-camera photos and timestamps (wrong PIN attempts, motion/charger/pocket alerts, or optional Safe Place unlock logs) are stored privately inside the app&rsquo;s internal storage on your device.
+                    Front-camera photos and event timestamps (wrong PIN/pattern attempts, motion/charger/pocket alerts, and optional Safe Place unlock logs) are stored privately inside the app&rsquo;s internal storage on your device.
                   </li>
                   <li className="pl-1">
-                    <strong className="text-slate-100 font-semibold">App PIN &amp; Preferences:</strong>{' '}
-                    Your disarm PIN and app settings remain strictly on your device. Biometric authentication (fingerprint/face unlock) is handled solely by Android&rsquo;s system{' '}
-                    <span className="font-mono text-xs sm:text-sm text-slate-200">BiometricPrompt</span>; the app never accesses or stores biometric data.
+                    <strong className="text-slate-100 font-semibold">Disarm PIN &amp; Biometrics:</strong>{' '}
+                    Your 4-digit PIN and preferences remain stored locally on your device. Fingerprint and face unlock are handled exclusively by Android&rsquo;s system{' '}
+                    <span className="font-mono text-xs sm:text-sm text-slate-200">BiometricPrompt</span>; the app never accesses, collects, or stores biometric templates.
                   </li>
                 </ul>
               </div>
@@ -182,7 +182,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                       <strong className="text-slate-100 font-semibold">
                         Gallery / Google Photos Folder (Optional):
                       </strong>{' '}
-                      Only when explicitly enabled by the user, stamped copies of alert photos are exported to the device&rsquo;s{' '}
+                      Only when enabled by the user in Settings, stamped copies of alert photos are exported to the device&rsquo;s{' '}
                       <span className="font-mono text-xs sm:text-sm text-slate-200">
                         Pictures/WTMP_Alerts
                       </span>{' '}
@@ -192,18 +192,30 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                       <strong className="text-slate-100 font-semibold">
                         Google Drive Backup (Optional):
                       </strong>{' '}
-                      Only when explicitly connected by the user, the app requests the non-sensitive{' '}
+                      Only when explicitly connected by the user, the app requests the single non-sensitive scope{' '}
                       <span className="font-mono text-xs sm:text-sm text-indigo-300 break-all">
                         https://www.googleapis.com/auth/drive.file
                       </span>{' '}
-                      scope to create a folder named{' '}
+                      solely to create a folder named{' '}
                       <strong className="text-slate-100 font-semibold">
                         &ldquo;WTMP TouchGuard Alerts&rdquo;
                       </strong>{' '}
                       and upload alert photos directly from the device to the user&rsquo;s own personal Google Drive.
                     </li>
                     <li className="pl-1">
-                      The app cannot read, modify, or delete any other files in your Google Drive. You can disconnect Google Drive at any time inside Settings.
+                      The app cannot read, modify, or delete any other files in your Google Drive. Google user data is never sold, used for advertising, read by humans, or used to train or improve AI/ML models.
+                    </li>
+                    <li className="pl-1">
+                      Users can disconnect Google Drive at any time inside the app&rsquo;s Settings or revoke access directly at{' '}
+                      <a
+                        href="https://myaccount.google.com/permissions"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"
+                      >
+                        https://myaccount.google.com/permissions
+                      </a>
+                      .
                     </li>
                   </ul>
 
@@ -231,7 +243,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
               <div id="wtmp-section-4" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
                 <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
                   <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">04.</span>
-                  <span>Sensitive Permissions Explained</span>
+                  <span>Permissions &amp; Why They Are Used</span>
                 </h2>
                 <ul className="space-y-3 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
                   <li className="pl-1">
@@ -242,30 +254,34 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                     <span className="font-mono text-xs sm:text-sm text-slate-200 break-all">
                       FOREGROUND_SERVICE_CAMERA
                     </span>
-                    <strong className="text-slate-100 font-semibold">):</strong> Used strictly while armed to capture silent front-camera intruder photos when an unauthorized unlock or alarm trigger occurs.
+                    <strong className="text-slate-100 font-semibold">):</strong> Used only while protection is armed by the user to capture silent front-camera intruder photos on failed lock-screen attempts or triggered alarms.
                   </li>
                   <li className="pl-1">
                     <strong className="text-slate-100 font-semibold">Device Administrator (</strong>
                     <span className="font-mono text-xs sm:text-sm text-slate-200">
                       BIND_DEVICE_ADMIN
                     </span>{' '}
-                    —{' '}
+                    with{' '}
                     <span className="font-mono text-xs sm:text-sm text-slate-200">
                       &lt;watch-login /&gt;
                     </span>{' '}
-                    <strong className="text-slate-100 font-semibold">policy only):</strong> Used solely to detect failed lock-screen PIN/pattern/password attempts. The app does NOT request or use permissions to wipe data, reset passwords, or lock the device remotely. Users can deactivate Device Admin and uninstall the app in one tap from Settings.
+                    <strong className="text-slate-100 font-semibold">policy only):</strong> Used solely to detect failed lock-screen unlock attempts. The app does not request or use permissions to wipe device data, lock the device remotely, or reset passwords. Users can deactivate Device Admin and uninstall the app in one tap from Settings.
                   </li>
                   <li className="pl-1">
                     <strong className="text-slate-100 font-semibold">
-                      Special-Use Foreground Service &amp; Sensors:
+                      Special-Use Foreground Service &amp; Device Sensors:
                     </strong>{' '}
-                    Used to keep accelerometer (motion), proximity (pocket), and charger-unplug monitoring active while the screen is locked, with a persistent notification shown at all times while armed.
+                    Keeps accelerometer (motion), proximity (pocket), and charger-unplug monitoring active with a visible persistent notification while armed.
                   </li>
                   <li className="pl-1">
-                    <strong className="text-slate-100 font-semibold">Notifications:</strong> Required to display the active protection status notification.
+                    <strong className="text-slate-100 font-semibold">Notifications (</strong>
+                    <span className="font-mono text-xs sm:text-sm text-slate-200 break-all">
+                      POST_NOTIFICATIONS
+                    </span>
+                    <strong className="text-slate-100 font-semibold">):</strong> Displays the active protection status notification.
                   </li>
                   <li className="pl-1">
-                    <strong className="text-slate-100 font-semibold">No Location Tracking:</strong> This app does not request or collect GPS or background location data.
+                    <strong className="text-slate-100 font-semibold">No Location Tracking:</strong> The app does not request or collect GPS or background location data.
                   </li>
                 </ul>
               </div>
@@ -278,7 +294,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                 </h2>
                 <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
                   <p>
-                    We use Google AdMob to display banner and interstitial ads. Google AdMob may automatically collect device identifiers (such as the Android Advertising ID), approximate location, IP address, app interaction data, and crash diagnostics to serve and measure ads in accordance with{' '}
+                    We use Google AdMob to display banner and interstitial ads. Google AdMob may automatically collect device identifiers (including the Android Advertising ID), approximate location, IP address, app interaction events, and crash diagnostics to serve and measure ads under{' '}
                     <a
                       href="https://policies.google.com/privacy"
                       target="_blank"
@@ -290,7 +306,7 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
                     .
                   </p>
                   <p className="p-4 rounded-lg bg-[#0B1120] border border-slate-800 text-sm text-slate-200">
-                    Users can reset or opt out of personalized ads anytime via{' '}
+                    Users can reset or opt out of personalized ads anytime in{' '}
                     <strong className="text-amber-300 font-semibold">
                       Android Settings &rarr; Google &rarr; Ads
                     </strong>
@@ -303,18 +319,18 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
               <div id="wtmp-section-6" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
                 <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
                   <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">06.</span>
-                  <span>Data Deletion &amp; Uninstall</span>
+                  <span>Data Retention, Deletion &amp; Uninstall</span>
                 </h2>
                 <ul className="space-y-2.5 pl-5 list-disc marker:text-amber-400 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch]">
                   <li className="pl-1">
-                    Users can delete individual intruder reports/photos or clear all logs inside the Reports tab at any time.
+                    Users can delete individual alert photos or clear all logs inside the Reports tab at any time.
                   </li>
                   <li className="pl-1">
-                    Uninstalling the app permanently deletes all locally stored intruder photos and settings. Photos previously backed up to Google Drive or exported to{' '}
+                    Uninstalling the app permanently deletes all locally stored photos, PINs, and settings. Photos previously exported to{' '}
                     <span className="font-mono text-xs sm:text-sm text-slate-200">
                       Pictures/WTMP_Alerts
                     </span>{' '}
-                    can be deleted directly by the user from Google Drive or their device Gallery.
+                    or uploaded to the user&rsquo;s personal Google Drive remain under the user&rsquo;s control and can be deleted directly from the Gallery or Google Drive.
                   </li>
                 </ul>
               </div>
@@ -334,10 +350,10 @@ export function WtmpPrivacyPolicyPage({ onBackHome }: WtmpPrivacyPolicyPageProps
               <div id="wtmp-section-8" className="pt-8 border-t border-slate-800/80 scroll-mt-24">
                 <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-50 mb-3 flex items-baseline gap-3">
                   <span className="font-mono text-sm text-indigo-400 tabular-nums shrink-0">08.</span>
-                  <span>Changes &amp; Contact</span>
+                  <span>Policy Updates &amp; Contact</span>
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[68ch] mb-4">
-                  Policy updates will be posted on this page with an updated Effective Date. For privacy questions or support, email{' '}
+                  Updates to this policy will be posted on this page with a revised Effective Date. For privacy questions or support requests, email{' '}
                   <a
                     href={`mailto:${STUDIO_INFO.supportEmail}`}
                     className="font-mono text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-4 break-all transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-sm"

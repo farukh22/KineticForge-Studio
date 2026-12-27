@@ -9,6 +9,7 @@ export interface StudioAppItem {
   platform: string;
   processingMode: string;
   summary: string;
+  fullDescription?: string;
   imagePath: string;
   imageAlt: string;
   highlights: string[];
@@ -57,6 +58,7 @@ export const STUDIO_INFO = {
   privacyAddress: '2, Mustaq Society, Nr. Bhoja Talavadi, Nadiad, District Kheda, Gujarat – 387001, India',
   supportEmail: 'contact@kineticforgestudio.in',
   supportPhone: '+91 9898195259',
+  developerPlayStoreUrl: 'https://play.google.com/store/apps/developer?id=KineticForge+Studio',
   heroImage: '/src/assets/images/hero_kineticforge_studio_1796556426070.jpg',
   heroImageAlt:
     'Modern dark-slate engineering desk at KineticForge Studio with a smartphone displaying topographic grid data and drafting instruments',
@@ -114,154 +116,129 @@ export const LEGAL_CREDENTIALS: LegalCredential[] = [
 
 export const STUDIO_APPS: StudioAppItem[] = [
   {
-    id: 'gps-fields-area-measure',
-    name: 'GPS Fields Area Measure',
-    packageId: 'com.gpsfieldsareameasure.gpsareacalculator',
-    shortCategory: 'Field Measurement Utility',
+    id: 'geotag-pro',
+    name: 'GeoTag Pro: GPS Map Camera',
+    packageId: 'com.geotagpro.gpsmapcamera',
+    shortCategory: 'Productivity & Tools · Productivity',
     category: 'utility',
     platform: 'Android',
-    processingMode: 'On-Device GPS & Local Saves',
+    processingMode: 'On-Device Stamping & PDF Export',
     summary:
-      'GPS land area and perimeter measurement utility featuring GPS Walk Mode, polygon mapping, OpenStreetMap & Esri World Imagery layers, and PDF/PNG report export.',
-    imagePath: '/src/assets/images/app_gps_fields_area_1797727004457.jpg',
+      'Field-reporting and GPS photo-stamping utility with customizable industry templates, custom company watermarks, and instant PDF export.',
+    fullDescription:
+      'GeoTag Pro: GPS Map Camera is an Android field-reporting and GPS photo-stamping utility built for site engineers, auditors, and field teams. Capture verifiable site photographs stamped with live GPS coordinates, street addresses, and timestamps, apply customizable industry templates and company watermarks, and generate batch PDF inspection reports directly on your device.',
+    imagePath: '/src/assets/images/app_geotag_pro_1796556426993.jpg',
     imageAlt:
-      'GPS Fields Area Measure on a dark-slate Android smartphone showing a satellite farmland boundary polygon with warm amber GPS corner pins beside a steel scale ruler',
+      'GeoTag Pro field reporting smartphone over architectural blueprints and topographic contour coordinates',
     highlights: [
-      'Measure land plots, fields, and perimeters using on-device GPS Walk Mode or manual boundary pin placement on satellite and street map layers.',
-      'Optional city and area search via OpenStreetMap & Nominatim, plus high-resolution Esri World Imagery map tiles.',
-      'Export PDF or PNG field reports with an optional "Include GPS Location / Geo-Tag" toggle; saved plots and unit preferences remain strictly local on your device.',
+      'GPS coordinates, address & date stamping embedded cleanly onto every field photograph.',
+      'Customizable Construction, Solar, Land Survey, and Bank Audit industry templates.',
+      'Custom company watermarks and one-tap batch PDF field report generation and sharing.',
     ],
     privacyNote:
-      'Location access runs solely on-device to center the map, record GPS Walk Mode points, and optionally stamp coordinates onto exported PDF/PNG reports (toggleable anytime via "Include GPS Location / Geo-Tag"). Saved plots are stored locally and never uploaded to KineticForge Studio servers. Uses Google AdMob (banner, interstitial, optional rewarded ads). Estimates are for planning purposes and not a substitute for certified legal land surveys.',
-    playStoreUrl:
-      'https://play.google.com/store/apps/details?id=com.gpsfieldsareameasure.gpsareacalculator',
-    privacyPolicyUrl: '/privacy-gps-fields-area-measure.html',
+      'Photos, GPS coordinates, and exported PDF reports are processed and stored locally on the user device unless explicitly shared by the user.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.geotagpro.gpsmapcamera',
     featured: true,
   },
   {
     id: 'scientific-calculator-991',
     name: 'Scientific Calculator 991',
     packageId: 'com.kineticforgestudio.scientificcalculator',
-    shortCategory: 'Scientific Calculator',
+    shortCategory: 'Productivity & Tools · Productivity',
     category: 'utility',
     platform: 'Android',
     processingMode: '100% Offline Math Engine',
     summary:
-      'Offline scientific calculator featuring S⇔D fractions, EQN equation solver, function graphing, BASE-N conversions, unit converter, and True Night OLED mode.',
+      'Precise 100% offline scientific, graphing, and equation calculator for math, science, fractions, and unit conversions.',
+    fullDescription:
+      'Scientific Calculator 991 delivers a 100% offline scientific, graphing, and equation-solving workspace for students, engineers, and everyday calculations. Switch effortlessly between exact fractions and decimals with Natural Textbook Display, solve linear and polynomial equations, plot functions interactively, and work in Base-N programmer mode with 40+ built-in scientific constants.',
     imagePath: '/src/assets/images/app_scientific_calc_991_1797337504520.jpg',
     imageAlt:
       'Scientific Calculator 991 on a dark-slate Android smartphone displaying a True Night OLED parabolic graph alongside an engineering ruler',
     highlights: [
-      '100% offline scientific math engine with natural S⇔D fraction toggles, EQN linear/polynomial equation solver, and engineering notation.',
-      'Interactive 2D function graphing, BASE-N programmer calculations (DEC, HEX, BIN, OCT), and comprehensive unit converter.',
-      'True Night OLED dark display engineered for low-glare study and lab sessions, with calculation history and preferences stored locally via Android SharedPreferences.',
+      'Natural Textbook Display supporting fractions, roots, integrals, and symbolic expressions.',
+      'Equation Solver, interactive 2D function graphing, and Base-N programmer mode.',
+      'Unit converter with 40+ scientific constants and an eye-friendly dark mode.',
     ],
     privacyNote:
       'Calculation history and settings are stored strictly locally via Android SharedPreferences with no user account required. Uses Google AdMob banner ads with regional consent managed via Google UMP (Settings → Ad Privacy Settings).',
     playStoreUrl:
       'https://play.google.com/store/apps/details?id=com.kineticforgestudio.scientificcalculator',
     privacyPolicyUrl: '/privacy-calculator-991.html',
-    featured: true,
   },
   {
-    id: 'geotag-pro',
-    name: 'GeoTag Pro: GPS Map Camera',
-    shortCategory: 'Field Reporting Utility',
+    id: 'gps-fields-area-measure',
+    name: 'GPS Fields Area Measure',
+    packageId: 'com.gpsfieldsareameasure.gpsareacalculator',
+    shortCategory: 'Productivity & Tools · Tools',
     category: 'utility',
     platform: 'Android',
-    processingMode: 'On-Device Stamping & Export',
+    processingMode: 'On-Device GPS & Satellite Maps',
     summary:
-      'Field-reporting and GPS photo-stamping utility with customizable industry templates and instant PDF export.',
-    imagePath: '/src/assets/images/app_geotag_pro_1796556426993.jpg',
+      'Measure land, plots, and fields accurately using GPS coordinates and satellite maps.',
+    fullDescription:
+      'GPS Fields Area Measure helps farmers, surveyors, real estate professionals, and landowners measure land plots, fields, and boundaries using GPS coordinates and high-resolution satellite maps. Track point-to-point perimeters on site, convert seamlessly between Acre, Hectare, Sq Ft, and Guntha, and export CAD-style or geotagged PDF reports.',
+    imagePath: '/src/assets/images/app_gps_fields_area_1797727004457.jpg',
     imageAlt:
-      'GeoTag Pro field reporting smartphone over architectural blueprints and topographic contour coordinates',
+      'GPS Fields Area Measure on a dark-slate Android smartphone showing a satellite farmland boundary polygon with warm amber GPS corner pins beside a steel scale ruler',
     highlights: [
-      'Automatic latitude, longitude, elevation, and timestamp overlays embedded directly onto site photographs.',
-      'Customizable templates tailored for construction inspections, civil engineering logs, real estate verification, and site audits.',
-      'One-tap multi-photo PDF field report generation performed locally on your Android device.',
+      'Multi-unit area conversion supporting Acre, Hectare, Sq Ft, Guntha, and more.',
+      'CAD-style and geotagged PDF exports with saved plot records stored locally on-device.',
+      'Accurate point-to-point perimeter tracking via GPS Walk Mode or manual boundary pins.',
     ],
     privacyNote:
-      'Photos, GPS coordinates, and exported PDF reports are processed and stored locally on the user device unless explicitly shared by the user.',
-    featured: true,
-  },
-  {
-    id: 'photo-puzzle',
-    name: 'Photo Puzzle',
-    shortCategory: 'Casual Puzzle Game',
-    category: 'game',
-    platform: 'Android',
-    processingMode: 'Offline Play Ready',
-    summary:
-      'Engaging 200-level picture and tile-merging jigsaw puzzle game with multiple difficulty modes.',
-    imagePath: '/src/assets/images/app_photo_puzzle_1796556427889.jpg',
-    imageAlt:
-      'Photo Puzzle precision interlocking slate, indigo, and brass mosaic puzzle tiles',
-    highlights: [
-      '200 handcrafted progression levels combining classic picture assembly with tactile tile-merging mechanics.',
-      'Multiple grid dimensions and difficulty modes suited for quick breaks or extended focus sessions.',
-      'Local progress saving so players can resume puzzles anytime without requiring an account.',
-    ],
-    privacyNote:
-      'Game progress and puzzle states are saved locally on the device. Ad-supported editions integrate Google AdMob and Google Play Services.',
-  },
-  {
-    id: 'pdf-tools',
-    name: 'PDF-Tools: All-in-One Utility',
-    shortCategory: 'Document Utility',
-    category: 'utility',
-    platform: 'Android',
-    processingMode: 'Offline-First Processing',
-    summary:
-      'Lightweight offline-first Android document toolkit for PDF merging, splitting, compression, and OCR.',
-    imagePath: '/src/assets/images/app_pdf_tools_1796556429707.jpg',
-    imageAlt:
-      'PDF-Tools architectural document folios and translucent layers with an optical amber scan beam',
-    highlights: [
-      'Merge multiple PDFs, extract specific page ranges, and reorder pages with zero cloud upload wait times.',
-      'Smart file compression designed to keep drawings, invoices, and reports shareable over mobile networks.',
-      'Built-in optical character recognition (OCR) to extract selectable text directly on-device.',
-    ],
-    privacyNote:
-      'Document operations—including merging, splitting, compression, and OCR—run locally on the user device so sensitive files stay under user control.',
-  },
-  {
-    id: 'novacalc-pro',
-    name: 'NovaCalc Pro',
-    shortCategory: 'Scientific Calculator',
-    category: 'utility',
-    platform: 'Android',
-    processingMode: 'Instant Local Engine',
-    summary:
-      'Precision scientific calculator designed for students, engineers, and everyday calculations.',
-    imagePath: '/src/assets/images/app_novacalc_pro_1796556429610.jpg',
-    imageAlt:
-      'NovaCalc Pro precision anodized dark-slate scientific calculator keypad with warm amber enter key and drafting compass',
-    highlights: [
-      'Full trigonometric, logarithmic, exponential, fraction, and engineering-notation functions.',
-      'Clear expression history tape with tabular alignment for verifying multi-step equations.',
-      'Distraction-free layout engineered for fast one-handed entry in classrooms, offices, and job sites.',
-    ],
-    privacyNote:
-      'Calculations and expression history remain strictly local on the device with no account sign-in required.',
+      'Location access runs solely on-device to center the map, record GPS Walk Mode points, and optionally stamp coordinates onto exported PDF/PNG reports (toggleable anytime via "Include GPS Location / Geo-Tag"). Saved plots are stored locally and never uploaded to KineticForge Studio servers. Uses Google AdMob (banner, interstitial, optional rewarded ads). Estimates are for planning purposes and not a substitute for certified legal land surveys.',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.gpsfieldsareameasure.gpsareacalculator',
+    privacyPolicyUrl: '/privacy-gps-fields-area-measure.html',
   },
   {
     id: 'tug-dice',
-    name: 'Tug Dice',
-    shortCategory: 'Casual Tabletop Game',
+    name: 'Tug Dice: 2 Player Board Game',
+    packageId: 'com.tugdice.dicegame',
+    shortCategory: 'Games · Board',
     category: 'game',
     platform: 'Android',
-    processingMode: 'Fast-Paced Sessions',
-    summary: 'Fast-paced casual multiplayer and tabletop dice game.',
+    processingMode: 'Real-Time Online Multiplayer',
+    summary:
+      'Fast-paced 2-player tug-of-war dice board game with real-time online multiplayer.',
+    fullDescription:
+      'Tug Dice: 2 Player Board Game turns every roll into a head-to-head tug-of-war across tactical dice lanes. Challenge friends instantly via invite links, choose between 5, 6, or 8-box board sizes, and compete in quick real-time online multiplayer matches built for crisp, responsive tabletop play.',
     imagePath: '/src/assets/images/app_tug_dice_1796556430859.jpg',
     imageAlt:
       'Tug Dice matte obsidian and electric indigo precision dice with warm amber pips on a dark slate tabletop board',
     highlights: [
-      'Quick, intuitive tug-of-war dice rounds built for solo practice or pass-and-play sessions with friends.',
-      'Balanced risk-reward rolling mechanics with clean tabletop visual feedback and crisp score tracking.',
-      'Compact Android footprint optimized for smooth frame rates across entry-level and flagship devices.',
+      'Play with friends anytime via instant invite links in real-time online multiplayer.',
+      'Multiple board sizes (5, 6, and 8 boxes) for varied match pacing and strategy.',
+      'Quick, intuitive tug-of-war dice matches designed for fast two-player sessions.',
     ],
     privacyNote:
-      'Match states and local scores are maintained on-device. Free releases may utilize Google AdMob and Google Play Services for ads and stability diagnostics.',
+      'Match states and local preferences are maintained efficiently with no mandatory personal profile. Free releases may utilize Google AdMob and Google Play Services for ads and stability diagnostics.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.tugdice.dicegame',
+  },
+  {
+    id: 'photo-puzzle',
+    name: 'Photo & Picture Jigsaw Puzzle',
+    packageId: 'com.aistudio.photopuzzle',
+    shortCategory: 'Games · Puzzle',
+    category: 'game',
+    platform: 'Android',
+    processingMode: 'Offline Play Ready',
+    summary:
+      'Relaxing jigsaw and tile-merge puzzle game using built-in HD pictures or your own photos.',
+    fullDescription:
+      'Photo & Picture Jigsaw Puzzle combines classic jigsaw assembly with smooth tile-merge mechanics in a calm, distraction-free Android puzzle experience. Play offline using curated built-in HD picture packs or turn your own favorite gallery photos into custom puzzles across multiple difficulty levels.',
+    imagePath: '/src/assets/images/app_photo_puzzle_1796556427889.jpg',
+    imageAlt:
+      'Photo & Picture Jigsaw Puzzle precision interlocking slate, indigo, and brass mosaic puzzle tiles',
+    highlights: [
+      'Smooth, tactile tile-merge mechanics with crisp snapping feedback.',
+      'Multiple difficulty levels tailored for relaxing breaks or deeper concentration.',
+      'Create custom photo puzzles from your own device gallery with full offline play ready.',
+    ],
+    privacyNote:
+      'Custom photos, puzzle progress, and game states are processed and saved locally on your device. Ad-supported editions integrate Google AdMob and Google Play Services.',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.aistudio.photopuzzle',
   },
 ];
 

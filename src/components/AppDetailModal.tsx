@@ -78,10 +78,12 @@ export function AppDetailModal({ app, onClose, onNavigateSection }: AppDetailMod
             <p className="text-xs font-mono text-slate-400 break-all mb-4">{app.packageId}</p>
           )}
 
-          <p className="text-base text-slate-300 leading-relaxed mb-6">{app.summary}</p>
+          <p className="text-base text-slate-300 leading-relaxed mb-6">
+            {app.fullDescription ?? app.summary}
+          </p>
 
           <div className="border-t border-slate-800 pt-6 mb-6">
-            <h4 className="text-sm font-semibold text-slate-100 mb-3">Core Capabilities</h4>
+            <h4 className="text-sm font-semibold text-slate-100 mb-3">Key Features</h4>
             <ul className="space-y-2.5 text-sm text-slate-300 leading-relaxed">
               {app.highlights.map((point, index) => (
                 <li key={index} className="flex items-start gap-3">
@@ -111,7 +113,7 @@ export function AppDetailModal({ app, onClose, onNavigateSection }: AppDetailMod
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                 >
-                  <span>Google Play</span>
+                  <span>Get it on Google Play</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
