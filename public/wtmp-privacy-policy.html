@@ -11,7 +11,7 @@
     <meta property="og:title" content="Privacy Policy — WTMP: TouchGuard Phone Alarm | KineticForge Studio" />
     <meta
       property="og:description"
-      content="Local-first anti-theft privacy practices, optional Google Drive backup disclosure (drive.file), sensitive permission explanations, and Google AdMob disclosures."
+      content="Local-first anti-theft privacy practices, optional Anti-Theft Geo-Tag Stamp and satellite map tile disclosures, Google Drive backup (drive.file), Android permissions, and Google AdMob disclosures."
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0B1120" />
@@ -333,6 +333,17 @@
         margin-top: 1rem;
         padding: 1rem 1.2rem;
         background-color: var(--surface-inner);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        color: #F1F5F9;
+        max-width: 70ch;
+      }
+
+      .callout-muted {
+        margin-top: 1rem;
+        padding: 1rem 1.2rem;
+        background-color: var(--surface-inner);
         border: 1px solid var(--border);
         border-radius: 0.5rem;
         font-size: 0.9rem;
@@ -413,7 +424,8 @@
 
         .policy-card,
         .contact-card,
-        .callout {
+        .callout,
+        .callout-muted {
           background: #FFFFFF !important;
           border: 1px solid #CBD5E1 !important;
           color: #0F172A !important;
@@ -449,19 +461,20 @@
     <main class="container">
       <div class="layout">
         <aside class="toc-card" aria-label="Table of Contents">
-          <p class="toc-kicker">Effective Date &middot; December 23, 2026</p>
+          <p class="toc-kicker">Effective Date &middot; December 30, 2026</p>
           <h2 class="toc-title">Table of Contents</h2>
           <p class="toc-sub">WTMP: TouchGuard Phone Alarm</p>
           <nav>
             <ul class="toc-list">
               <li><a href="#section-1"><span class="toc-num">01.</span><span>Local-First Privacy Overview</span></a></li>
-              <li><a href="#section-2"><span class="toc-num">02.</span><span>Data Stored Locally on Your Device</span></a></li>
-              <li><a href="#section-3"><span class="toc-num">03.</span><span>Optional Gallery Export &amp; Google Drive Backup</span></a></li>
-              <li><a href="#section-4"><span class="toc-num">04.</span><span>Permissions &amp; Why They Are Used</span></a></li>
-              <li><a href="#section-5"><span class="toc-num">05.</span><span>Third-Party Advertising (Google AdMob)</span></a></li>
-              <li><a href="#section-6"><span class="toc-num">06.</span><span>Data Retention, Deletion &amp; Uninstall</span></a></li>
-              <li><a href="#section-7"><span class="toc-num">07.</span><span>Children&rsquo;s Privacy</span></a></li>
-              <li><a href="#section-8"><span class="toc-num">08.</span><span>Policy Updates &amp; Contact</span></a></li>
+              <li><a href="#section-2"><span class="toc-num">02.</span><span>Information Stored Locally on Your Device</span></a></li>
+              <li><a href="#section-3"><span class="toc-num">03.</span><span>Optional Anti-Theft Geo-Tag &amp; Map Tile Fetching</span></a></li>
+              <li><a href="#section-4"><span class="toc-num">04.</span><span>Optional Gallery Export &amp; Google Drive Cloud Backup</span></a></li>
+              <li><a href="#section-5"><span class="toc-num">05.</span><span>Android Permissions &amp; Why They Are Used</span></a></li>
+              <li><a href="#section-6"><span class="toc-num">06.</span><span>Third-Party Advertising (Google AdMob)</span></a></li>
+              <li><a href="#section-7"><span class="toc-num">07.</span><span>Data Retention, Deletion &amp; Uninstall</span></a></li>
+              <li><a href="#section-8"><span class="toc-num">08.</span><span>Children&rsquo;s Privacy</span></a></li>
+              <li><a href="#section-9"><span class="toc-num">09.</span><span>Policy Updates &amp; Contact</span></a></li>
             </ul>
           </nav>
         </aside>
@@ -473,7 +486,7 @@
           <dl class="meta-grid">
             <div>
               <dt>Effective Date</dt>
-              <dd class="mono">December 23, 2026</dd>
+              <dd class="mono">December 30, 2026</dd>
             </div>
             <div>
               <dt>Developer</dt>
@@ -496,52 +509,95 @@
           <section class="policy-section" id="section-1">
             <h2><span class="section-num">01.</span><span>Local-First Privacy Overview</span></h2>
             <p>
-              <strong>WTMP: TouchGuard Phone Alarm</strong> (Package:
-              <span class="mono break-all">com.wtmp.whotouchedmyphone.touchguard</span>) operates as a local-first
-              anti-theft and intruder detection app. KineticForge Studio does not operate backend servers to collect,
-              transmit, view, or store your intruder photos, PINs, or security event logs.
+              <strong>WTMP: TouchGuard Phone Alarm</strong> (&ldquo;the App&rdquo;, Package:
+              <span class="mono break-all">com.wtmp.whotouchedmyphone.touchguard</span>) is built as a local-first
+              anti-theft and intruder detection utility. KineticForge Studio does not operate backend servers to
+              collect, transmit, view, store, or sell your intruder photos, PINs, GPS location stamps, or security
+              event logs.
             </p>
           </section>
 
           <section class="policy-section" id="section-2">
-            <h2><span class="section-num">02.</span><span>Data Stored Locally on Your Device</span></h2>
+            <h2><span class="section-num">02.</span><span>Information Stored Locally on Your Device</span></h2>
             <ul class="policy-list">
               <li>
-                <strong>Intruder Photos &amp; Event Logs:</strong> Front-camera photos and event timestamps (wrong
-                PIN/pattern attempts, motion/charger/pocket alerts, and optional Safe Place unlock logs) are stored
-                privately inside the app&rsquo;s internal storage on your device.
+                <strong>Intruder Photos &amp; Event Logs:</strong> When protection is armed, front-camera photos and
+                event logs (failed lock-screen PIN/pattern attempts, motion/touch alerts, charger unplug events,
+                pocket removal alerts, optional Safe Place unlock logs, plus device battery level and network type at
+                the time of the event) are stored privately inside the App&rsquo;s internal storage on your device.
               </li>
               <li>
-                <strong>Disarm PIN &amp; Biometrics:</strong> Your 4-digit PIN and preferences remain stored locally
-                on your device. Fingerprint and face unlock are handled exclusively by Android&rsquo;s system
-                <span class="mono">BiometricPrompt</span>; the app never accesses, collects, or stores biometric
+                <strong>Optional Geo-Tag Data:</strong> If you turn on the optional Anti-Theft Geo-Tag Stamp in
+                Settings, captured alert records also store GPS coordinates, offline Plus Code, approximate street
+                address, compass heading, and sea-level (MSL) altitude locally on your device and inside the
+                photo&rsquo;s watermark and EXIF metadata.
+              </li>
+              <li>
+                <strong>Disarm PIN &amp; Biometrics:</strong> Your 4-digit PIN and app preferences remain stored
+                locally on your device. Fingerprint and face unlock are handled exclusively by Android&rsquo;s system
+                <span class="mono">BiometricPrompt</span>; the App never accesses, collects, or stores biometric
                 templates.
               </li>
             </ul>
           </section>
 
           <section class="policy-section" id="section-3">
-            <h2><span class="section-num">03.</span><span>Optional Gallery Export &amp; Google Drive Cloud Backup</span></h2>
+            <h2><span class="section-num">03.</span><span>Optional Anti-Theft Geo-Tag &amp; Map Tile Fetching</span></h2>
             <ul class="policy-list">
               <li>
-                <strong>Gallery / Google Photos Folder (Optional):</strong> Only when enabled by the user in
-                Settings, stamped copies of alert photos are exported to the device&rsquo;s
-                <span class="mono">Pictures/WTMP_Alerts</span> folder so the user can back them up via Google Photos.
+                <strong>Disabled by Default:</strong> Location features are strictly opt-in and inactive unless you
+                explicitly turn on &ldquo;Anti-Theft Geo-Tag Stamp&rdquo; in Settings and grant permission.
               </li>
               <li>
-                <strong>Google Drive Backup (Optional):</strong> Only when explicitly connected by the user, the app
-                requests the single non-sensitive scope
+                <strong>Purpose:</strong> When enabled and the Shield is armed, the App reads device location
+                (coordinates, sea-level altitude, compass direction, Plus Code, and street address via Android Geocoder)
+                solely to stamp location details onto captured intruder photos and embed GPS EXIF data to help you
+                locate a lost or stolen device.
+              </li>
+              <li>
+                <strong>Satellite Map Thumbnail:</strong> When an alert triggers while online with Geo-Tag enabled,
+                the App requests a public map tile image (from ArcGIS World Imagery or OpenStreetMap) for the alert
+                coordinates solely to render the mini map preview onto the photo. No account information or personal
+                identifiers are sent to map tile servers.
+              </li>
+              <li>
+                <strong>No Continuous Background Tracking:</strong> The App does not request
+                <span class="mono break-all">ACCESS_BACKGROUND_LOCATION</span> and never tracks your location
+                continuously in the background or sends location data to KineticForge Studio servers.
+              </li>
+            </ul>
+          </section>
+
+          <section class="policy-section" id="section-4">
+            <h2><span class="section-num">04.</span><span>Optional Gallery Export &amp; Google Drive Cloud Backup</span></h2>
+            <ul class="policy-list">
+              <li>
+                <strong>Gallery / Google Photos Export (Optional):</strong> Only when enabled by you in Settings,
+                stamped alert photos are copied to your device&rsquo;s
+                <span class="mono">Pictures/WTMP_Alerts</span> folder so you can view or back them up with your
+                preferred gallery or cloud photos app.
+              </li>
+              <li>
+                <strong>Google Drive Backup (Optional):</strong> Only when explicitly connected by you in Settings, the
+                App requests the single non-sensitive scope
                 <span class="mono break-all">https://www.googleapis.com/auth/drive.file</span> solely to create a
-                folder named <strong>&ldquo;WTMP TouchGuard Alerts&rdquo;</strong> and upload alert photos directly
-                from the device to the user&rsquo;s own personal Google Drive.
+                folder named <strong>&ldquo;WTMP TouchGuard Alerts&rdquo;</strong> and upload alert photos (along with
+                optional location, elevation, and Google Maps link metadata in the file description if Geo-Tag is
+                enabled) directly from your device to your own personal Google Drive.
               </li>
               <li>
-                The app cannot read, modify, or delete any other files in your Google Drive. Google user data is
-                never sold, used for advertising, read by humans, or used to train or improve AI/ML models.
+                <strong>Strict Scope Limit:</strong> The App cannot view, read, modify, or delete any other files or
+                folders in your Google Drive.
               </li>
               <li>
-                Users can disconnect Google Drive at any time inside the app&rsquo;s Settings or revoke access
-                directly at
+                <strong>Limited Use Commitments:</strong> Google user data accessed through the App is never sold,
+                never transferred to third parties, never used for advertising (including personalized or retargeting
+                ads), never read by humans, and never used to develop, improve, or train generalized AI or machine
+                learning models.
+              </li>
+              <li>
+                <strong>Revoking Access:</strong> You can disconnect Google Drive at any time inside the App&rsquo;s
+                Settings or revoke access directly at
                 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" class="break-all">
                   https://myaccount.google.com/permissions
                 </a>.
@@ -559,40 +615,45 @@
             </div>
           </section>
 
-          <section class="policy-section" id="section-4">
-            <h2><span class="section-num">04.</span><span>Permissions &amp; Why They Are Used</span></h2>
+          <section class="policy-section" id="section-5">
+            <h2><span class="section-num">05.</span><span>Android Permissions &amp; Why They Are Used</span></h2>
             <ul class="policy-list">
               <li>
                 <strong>Camera &amp; Camera Foreground Service (<span class="mono">CAMERA</span>,
                 <span class="mono break-all">FOREGROUND_SERVICE_CAMERA</span>):</strong> Used only while protection
-                is armed by the user to capture silent front-camera intruder photos on failed lock-screen attempts or
-                triggered alarms.
+                is armed by you to capture silent front-camera intruder photos when an alarm or failed unlock attempt
+                occurs.
               </li>
               <li>
                 <strong>Device Administrator (<span class="mono">BIND_DEVICE_ADMIN</span> with
                 <span class="mono">&lt;watch-login /&gt;</span> policy only):</strong> Used solely to detect failed
-                lock-screen unlock attempts. The app does not request or use permissions to wipe device data, lock the
-                device remotely, or reset passwords. Users can deactivate Device Admin and uninstall the app in one
-                tap from Settings.
+                lock-screen unlock attempts. The App does not request or use permissions to wipe device data, remotely
+                lock the screen, or reset passwords. You can deactivate Device Admin and uninstall the App in one tap
+                from Settings.
               </li>
               <li>
-                <strong>Special-Use Foreground Service &amp; Device Sensors:</strong> Keeps accelerometer (motion),
-                proximity (pocket), and charger-unplug monitoring active with a visible persistent notification while
-                armed.
+                <strong>Optional Location &amp; Location Foreground Service
+                (<span class="mono break-all">ACCESS_FINE_LOCATION</span>,
+                <span class="mono break-all">ACCESS_COARSE_LOCATION</span>,
+                <span class="mono break-all">FOREGROUND_SERVICE_LOCATION</span>):</strong> Disabled by default. Used
+                only when Geo-Tagging is turned ON and Shield is armed to stamp GPS coordinates, street address, Plus
+                Code, and sea-level altitude onto alert photos.
+              </li>
+              <li>
+                <strong>Special-Use Foreground Service &amp; Device Sensors
+                (<span class="mono break-all">FOREGROUND_SERVICE_SPECIAL_USE</span>):</strong> Keeps motion
+                (accelerometer), pocket (proximity), compass/rotation, and charger-unplug monitoring active with a
+                visible persistent notification while protection is armed.
               </li>
               <li>
                 <strong>Notifications (<span class="mono break-all">POST_NOTIFICATIONS</span>):</strong> Displays the
-                active protection status notification.
-              </li>
-              <li>
-                <strong>No Location Tracking:</strong> The app does not request or collect GPS or background
-                location data.
+                active protection status notification while armed.
               </li>
             </ul>
           </section>
 
-          <section class="policy-section" id="section-5">
-            <h2><span class="section-num">05.</span><span>Third-Party Advertising (Google AdMob)</span></h2>
+          <section class="policy-section" id="section-6">
+            <h2><span class="section-num">06.</span><span>Third-Party Advertising (Google AdMob)</span></h2>
             <p>
               We use Google AdMob to display banner and interstitial ads. Google AdMob may automatically collect
               device identifiers (including the Android Advertising ID), approximate location, IP address, app
@@ -601,37 +662,36 @@
                 Google&rsquo;s Privacy Policy
               </a>.
             </p>
-            <div class="callout">
+            <div class="callout-muted">
               Users can reset or opt out of personalized ads anytime in
               <strong style="color: #FCD34D;">Android Settings &rarr; Google &rarr; Ads</strong>.
             </div>
           </section>
 
-          <section class="policy-section" id="section-6">
-            <h2><span class="section-num">06.</span><span>Data Retention, Deletion &amp; Uninstall</span></h2>
+          <section class="policy-section" id="section-7">
+            <h2><span class="section-num">07.</span><span>Data Retention, Deletion &amp; Uninstall</span></h2>
             <ul class="policy-list">
               <li>
                 Users can delete individual alert photos or clear all logs inside the Reports tab at any time.
               </li>
               <li>
-                Uninstalling the app permanently deletes all locally stored photos, PINs, and settings. Photos
-                previously exported to <span class="mono">Pictures/WTMP_Alerts</span> or uploaded to the user&rsquo;s
-                personal Google Drive remain under the user&rsquo;s control and can be deleted directly from the
-                Gallery or Google Drive.
+                Uninstalling the App permanently deletes all locally stored photos, PINs, and settings. Photos
+                previously exported to <span class="mono">Pictures/WTMP_Alerts</span> or uploaded to your personal
+                Google Drive remain under your control and can be deleted directly from the Gallery or Google Drive.
               </li>
             </ul>
           </section>
 
-          <section class="policy-section" id="section-7">
-            <h2><span class="section-num">07.</span><span>Children&rsquo;s Privacy</span></h2>
+          <section class="policy-section" id="section-8">
+            <h2><span class="section-num">08.</span><span>Children&rsquo;s Privacy</span></h2>
             <p>
-              This app is not directed to children under 13, and KineticForge Studio does not knowingly collect
+              This App is not directed to children under 13, and KineticForge Studio does not knowingly collect
               personal information from children.
             </p>
           </section>
 
-          <section class="policy-section" id="section-8">
-            <h2><span class="section-num">08.</span><span>Policy Updates &amp; Contact</span></h2>
+          <section class="policy-section" id="section-9">
+            <h2><span class="section-num">09.</span><span>Policy Updates &amp; Contact</span></h2>
             <p>
               Updates to this policy will be posted on this page with a revised Effective Date. For privacy questions
               or support requests, email
